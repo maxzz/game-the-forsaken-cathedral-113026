@@ -1,0 +1,88 @@
+import './style.css'
+import { apply, initialState } from './modules/app'
+import type { AppState, Command } from './modules/types'
+import { render } from './view'
+
+const root = document.querySelector('#app')
+if (!(root instanceof HTMLElement)) throw new Error('Missing #app')
+
+void boot(root).catch((error: unknown) => {
+  root.className = 'boot-error'
+  root.textContent = error instanceof Error ? (error.stack ?? error.message) : String(error)
+})
+
+async function boot(app: HTMLElement): Promise<void> {
+  if (import.meta.env.DEV) {
+    const { runSelfCheck } = await import('./modules/selfcheck')
+    runSelfCheck()
+  }
+  let state: AppState = initialState()
+  const draw = (): void => {
+    app.innerHTML = render(state)
+    const log = app.querySelector('.log')
+    if (log) log.scrollTop = log.scrollHeight
+  }
+  app.addEventListener('click', (event) => {
+    const source = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-command]') : null
+    if (!source || source.matches(':disabled')) return
+    const command = toCommand(source, readNames(app))
+    if (!command) return
+    state = apply(state, command)
+    draw()
+  })
+  document.addEventListener('keydown', (event) => {
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return
+    if (event.target instanceof HTMLButtonElement) return
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    app.querySelector<HTMLButtonElement>('button.primary:not(:disabled)')?.click()
+  })
+  draw()
+}
+
+function readNames(app: HTMLElement): string[] {
+  return [...app.querySelectorAll<HTMLInputElement>('input.name-input')].map((input) => input.value)
+}
+
+function toCommand(source: HTMLElement, names: readonly string[]): Command | null {
+  const command = source.dataset.command
+  const id = Number(source.dataset.id)
+  const index = Number(source.dataset.index)
+  const dir: -1 | 1 = Number(source.dataset.dir) < 0 ? -1 : 1
+  switch (command) {
+    case 'add-player':
+      return { type: 'add-player', names }
+    case 'remove-player':
+      return { type: 'remove-player', names, index }
+    case 'move-roster':
+      return { type: 'move-roster', names, index, dir }
+    case 'begin':
+      return { type: 'begin', names }
+    case 'roll':
+      return { type: 'roll' }
+    case 'select-action':
+      return { type: 'select-action', actionId: id }
+    case 'spend-die':
+      return { type: 'spend-die', dieId: id }
+    case 'move-queue':
+      return { type: 'move-queue', index, dir }
+    case 'lock':
+      return { type: 'lock' }
+    case 'move-turn':
+      return { type: 'move-turn', index, dir }
+    case 'confirm':
+      return { type: 'confirm' }
+    case 'resolve-next':
+      return { type: 'resolve-next' }
+    case 'resolve-round':
+      return { type: 'resolve-round' }
+    case 'continue':
+      return { type: 'continue' }
+    case 'skip-dialogue':
+      return { type: 'skip-dialogue' }
+    case 'new-campaign':
+      return { type: 'new-campaign' }
+    default:
+      return null
+  }
+}
