@@ -212,8 +212,15 @@ details li { margin: 6px 0; }
   background-image: url('../assets/characters/acolyte_idle_sprites/acolyte_idle_atlas.png');
   background-repeat: no-repeat;
   background-size: 400% 400%;
-  animation: acolyte-idle 8s linear infinite;
-  animation-delay: var(--idle-delay, 0s);
+  background-position: 0% 0%;
+}
+
+.fighter.idle.is-breathing {
+  animation: acolyte-idle 8s linear 1;
+}
+
+.fighter.idle.is-breathing.is-loop {
+  animation-iteration-count: infinite;
 }
 
 @keyframes acolyte-idle {
@@ -420,6 +427,6 @@ details li { margin: 6px 0; }
 .results-copy h2 { margin-bottom: 8px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fighter.idle, .sprite-wrap.is-hit { animation: none; }
+  .fighter.idle.is-breathing, .sprite-wrap.is-hit { animation: none; }
   .card.selected { transform: none; }
 }

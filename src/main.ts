@@ -17,10 +17,12 @@ async function boot(app: HTMLElement): Promise<void> {
     runSelfCheck()
   }
   let state: AppState = initialState()
+  const syncIdle = bindIdle(app)
   const draw = (): void => {
     app.innerHTML = render(state)
     const log = app.querySelector('.log')
     if (log) log.scrollTop = log.scrollHeight
+    syncIdle()
   }
   app.addEventListener('click', (event) => {
     const source = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-command]') : null
@@ -39,6 +41,37 @@ async function boot(app: HTMLElement): Promise<void> {
   })
   draw()
   startParallax(app)
+}
+
+function bindIdle(app: HTMLElement): () => void {
+  let cursor = 0
+  const reduced = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const living = (): HTMLElement[] => [...app.querySelectorAll<HTMLElement>('.fighter.idle:not(.is-down)')]
+  const sync = (): void => {
+    const fighters = living()
+    if (reduced() || fighters.length === 0) {
+      fighters.forEach((el) => el.classList.remove('is-breathing', 'is-loop'))
+      return
+    }
+    if (fighters.length === 1) {
+      fighters[0].classList.add('is-breathing', 'is-loop')
+      return
+    }
+    cursor = ((cursor % fighters.length) + fighters.length) % fighters.length
+    fighters.forEach((el, index) => {
+      el.classList.toggle('is-breathing', index === cursor)
+      el.classList.remove('is-loop')
+    })
+  }
+  app.addEventListener('animationend', (event) => {
+    if (!(event.target instanceof HTMLElement) || !event.target.isConnected) return
+    if (event.animationName !== 'acolyte-idle') return
+    const fighters = living()
+    if (fighters.length <= 1) return
+    cursor = (cursor + 1) % fighters.length
+    sync()
+  })
+  return sync
 }
 
 function startParallax(app: HTMLElement): void {

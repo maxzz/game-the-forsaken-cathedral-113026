@@ -100,7 +100,7 @@ function renderFighters(game: Game): string {
       const active = player.id === game.activePlayerId
       const hit = game.lastHitId === player.id ? 'is-hit' : ''
       return `<div class="sprite-wrap ${active ? 'active' : ''} ${hit}" style="left:${left}%;height:${height}%">
-        <div class="fighter idle" style="--idle-delay:${-index * 1.1}s;filter:${fighterFilter(index, player.hp <= 0)}"></div>
+        <div class="fighter idle${player.hp <= 0 ? ' is-down' : ''}" style="filter:${fighterFilter(index, player.hp <= 0)}"></div>
         ${renderPlate(player.name, player.hp, player.maxHp, player.block, false)}
       </div>`
     })
