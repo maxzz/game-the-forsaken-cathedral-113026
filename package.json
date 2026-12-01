@@ -8,8 +8,9 @@
     },
     "scripts": {
         "dev": "vite",
-        "typecheck": "tsc --noEmit",
+        "preview": "vite preview",
         "build": "tsc --noEmit && vite build",
+        "typecheck": "tsc --noEmit",
         "to-npm": "pnpm build && gh-pages -d dist"
     }
 }
