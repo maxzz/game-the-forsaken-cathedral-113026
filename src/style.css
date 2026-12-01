@@ -143,24 +143,46 @@ details li { margin: 6px 0; }
 .bar h1 { font-size: 22px; }
 .phase { margin: 0; max-width: 46%; text-align: right; color: var(--muted); font-size: 13px; line-height: 1.35; }
 
-.scene { position: relative; min-height: 0; overflow: hidden; }
+.scene {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  --sway: 0;
+}
 
 .layer {
   position: absolute;
-  inset: -3%;
-  width: 106%;
-  height: 106%;
   object-fit: cover;
   pointer-events: none;
 }
 
-.layer.far { object-position: center 28%; }
-.layer.mid { object-position: center center; animation: drift 48s ease-in-out infinite alternate; }
-.layer.near { object-position: center bottom; z-index: 2; animation: drift 30s ease-in-out infinite alternate; }
+.layer.far {
+  top: -4%;
+  left: -8%;
+  width: 116%;
+  height: 116%;
+  object-position: center 26%;
+  transform: translate3d(calc(var(--sway) * 2cqw), 0, 0);
+}
 
-@keyframes drift {
-  from { transform: translate3d(0, 0, 0) scale(1.03); }
-  to { transform: translate3d(-1.6%, 0, 0) scale(1.05); }
+.layer.mid {
+  top: 0;
+  left: -14%;
+  width: 128%;
+  height: 100%;
+  object-position: center center;
+  transform: translate3d(calc(var(--sway) * 6cqw), 0, 0);
+}
+
+.layer.near {
+  bottom: 0;
+  left: -20%;
+  z-index: 2;
+  width: 140%;
+  height: 100%;
+  object-position: center bottom;
+  transform: translate3d(calc(var(--sway) * 11cqw), 0, 0);
 }
 
 .fighters { position: absolute; inset: 0; z-index: 3; }
@@ -370,6 +392,6 @@ details li { margin: 6px 0; }
 .results-copy h2 { margin-bottom: 8px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .layer.mid, .layer.near, .sprite-wrap.is-hit { animation: none; }
+  .sprite-wrap.is-hit { animation: none; }
   .card.selected { transform: none; }
 }
