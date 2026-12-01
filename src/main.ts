@@ -17,10 +17,12 @@ async function boot(app: HTMLElement): Promise<void> {
     runSelfCheck()
   }
   let state: AppState = initialState()
+  const syncIdle = bindIdle(app)
   const draw = (): void => {
     app.innerHTML = render(state)
     const log = app.querySelector('.log')
     if (log) log.scrollTop = log.scrollHeight
+    syncIdle()
   }
   app.addEventListener('click', (event) => {
     const source = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-command]') : null
@@ -39,6 +41,59 @@ async function boot(app: HTMLElement): Promise<void> {
   })
   draw()
   startParallax(app)
+}
+
+const IDLE_MS = 2000
+
+function bindIdle(app: HTMLElement): () => void {
+  let active = -1
+  let startedAt = 0
+  const reduced = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const living = (): HTMLElement[] => [...app.querySelectorAll<HTMLElement>('.fighter.idle:not(.is-down)')]
+  const pickNext = (count: number, current: number): number => {
+    if (count <= 1) return 0
+    const slot = Math.floor(Math.random() * (count - 1))
+    return slot >= current ? slot + 1 : slot
+  }
+  const sync = (): void => {
+    const fighters = living()
+    if (reduced() || fighters.length === 0) {
+      fighters.forEach((el) => {
+        el.classList.remove('is-breathing', 'is-loop')
+        el.style.animationDelay = ''
+      })
+      active = -1
+      return
+    }
+    if (active < 0 || active >= fighters.length) {
+      active = Math.floor(Math.random() * fighters.length)
+      startedAt = performance.now()
+    }
+    const solo = fighters.length === 1
+    fighters.forEach((el, index) => {
+      const on = index === active
+      if (!on) {
+        el.classList.remove('is-breathing', 'is-loop')
+        el.style.animationDelay = ''
+        return
+      }
+      el.classList.toggle('is-loop', solo)
+      if (el.classList.contains('is-breathing')) return
+      const into = (performance.now() - startedAt) % IDLE_MS
+      el.style.animationDelay = into > 30 ? `${-into}ms` : ''
+      el.classList.add('is-breathing')
+    })
+  }
+  app.addEventListener('animationend', (event) => {
+    if (!(event.target instanceof HTMLElement) || !event.target.isConnected) return
+    if (event.animationName !== 'acolyte-idle') return
+    const count = living().length
+    if (count <= 1) return
+    active = pickNext(count, active)
+    startedAt = performance.now()
+    sync()
+  })
+  return sync
 }
 
 function startParallax(app: HTMLElement): void {

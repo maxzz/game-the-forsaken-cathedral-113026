@@ -2,7 +2,6 @@ import cardUrl from '../assets/ui/action_card_frame.png'
 import bannerUrl from '../assets/ui/dialogue_banner.png'
 import dieUrl from '../assets/ui/die_limestone.png'
 import wardenUrl from '../assets/characters/opponent_warden.png'
-import playerUrl from '../assets/characters/player_acolyte.png'
 import locationUrl from '../assets/environment/location_cathedral.png'
 import farUrl from '../assets/environment/parallax_far.png'
 import midUrl from '../assets/environment/parallax_mid.png'
@@ -101,7 +100,7 @@ function renderFighters(game: Game): string {
       const active = player.id === game.activePlayerId
       const hit = game.lastHitId === player.id ? 'is-hit' : ''
       return `<div class="sprite-wrap ${active ? 'active' : ''} ${hit}" style="left:${left}%;height:${height}%">
-        <img class="fighter" src="${playerUrl}" alt="" style="filter:${fighterFilter(index, player.hp <= 0)}" />
+        <div class="fighter idle${player.hp <= 0 ? ' is-down' : ''}" style="filter:${fighterFilter(index, player.hp <= 0)}"></div>
         ${renderPlate(player.name, player.hp, player.maxHp, player.block, false)}
       </div>`
     })
