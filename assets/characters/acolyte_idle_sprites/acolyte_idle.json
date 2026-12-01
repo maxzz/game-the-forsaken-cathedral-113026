@@ -1,0 +1,22 @@
+{
+  "frames": {
+    "acolyte_idle_00": {"frame": {"x": 0, "y": 0, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_01": {"frame": {"x": 256, "y": 0, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_02": {"frame": {"x": 512, "y": 0, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_03": {"frame": {"x": 768, "y": 0, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_04": {"frame": {"x": 0, "y": 256, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_05": {"frame": {"x": 256, "y": 256, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_06": {"frame": {"x": 512, "y": 256, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_07": {"frame": {"x": 768, "y": 256, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_08": {"frame": {"x": 0, "y": 512, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_09": {"frame": {"x": 256, "y": 512, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_10": {"frame": {"x": 512, "y": 512, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_11": {"frame": {"x": 768, "y": 512, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_12": {"frame": {"x": 0, "y": 768, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_13": {"frame": {"x": 256, "y": 768, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_14": {"frame": {"x": 512, "y": 768, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130},
+    "acolyte_idle_15": {"frame": {"x": 768, "y": 768, "w": 256, "h": 256}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 256, "h": 256}, "sourceSize": {"w": 256, "h": 256}, "duration": 130}
+  },
+  "animations": {"acolyte_idle": ["acolyte_idle_00", "acolyte_idle_01", "acolyte_idle_02", "acolyte_idle_03", "acolyte_idle_04", "acolyte_idle_05", "acolyte_idle_06", "acolyte_idle_07", "acolyte_idle_08", "acolyte_idle_09", "acolyte_idle_10", "acolyte_idle_11", "acolyte_idle_12", "acolyte_idle_13", "acolyte_idle_14", "acolyte_idle_15"]},
+  "meta": {"app": "vargHQ/skills gpt-image-sprite-sheet slice.sh", "version": "1.0", "image": "acolyte_idle_atlas.png", "format": "RGBA8888", "size": {"w": 1024, "h": 1024}, "scale": "1", "grid": {"cols": 4, "rows": 4, "cellWidth": 256, "cellHeight": 256}, "frameRate": 8}
+}
