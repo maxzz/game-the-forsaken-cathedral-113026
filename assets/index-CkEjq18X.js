@@ -47,7 +47,7 @@
       ${e.phase===`results`?Ve(e):``}
     </div>
     ${Pe(e)}
-  </div>`}function je(e){let t=e.players.filter(e=>e.hp>0).length;return`<div class="fighters">${e.players.map((n,r)=>{let i=1+r*(e.players.length>2?12:9),a=t>2?76:92,o=n.id===e.activePlayerId,s=e.lastHitId===n.id?`is-hit`:``;return`<div class="sprite-wrap ${o?`active`:``} ${s}" style="left:${i}%;height:${a}%">
+  </div>`}function je(e){let t=e.players.filter(e=>e.hp>0).length;return`<div class="fighters">${e.players.map((n,r)=>{let i=1+r*(e.players.length>2?12:9),a=t>2?38:46,o=n.id===e.activePlayerId,s=e.lastHitId===n.id?`is-hit`:``;return`<div class="sprite-wrap ${o?`active`:``} ${s}" style="left:${i}%;height:${a}%">
         <img class="fighter" src="${Ce}" alt="" style="filter:${X(r,n.hp<=0)}" />
         ${q(n.name,n.hp,n.maxHp,n.block,!1)}
       </div>`}).join(``)}
