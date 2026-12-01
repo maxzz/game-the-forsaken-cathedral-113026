@@ -97,7 +97,7 @@ function renderFighters(game: Game): string {
   const players = game.players
     .map((player, index) => {
       const left = 1 + index * (game.players.length > 2 ? 12 : 9)
-      const height = livingCount > 2 ? 76 : 92
+      const height = livingCount > 2 ? 38 : 46
       const active = player.id === game.activePlayerId
       const hit = game.lastHitId === player.id ? 'is-hit' : ''
       return `<div class="sprite-wrap ${active ? 'active' : ''} ${hit}" style="left:${left}%;height:${height}%">
