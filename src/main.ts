@@ -38,6 +38,44 @@ async function boot(app: HTMLElement): Promise<void> {
     app.querySelector<HTMLButtonElement>('button.primary:not(:disabled)')?.click()
   })
   draw()
+  startParallax(app)
+}
+
+function startParallax(app: HTMLElement): void {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  let sway = 0
+  let shown = 0
+  let pointer: number | null = null
+  let scene: HTMLElement | null = null
+  const readScene = (): HTMLElement | null => {
+    if (scene?.isConnected) return scene
+    const next = app.querySelector('.scene')
+    scene = next instanceof HTMLElement ? next : null
+    return scene
+  }
+  app.addEventListener('pointermove', (event) => {
+    const stage = app.querySelector('.stage')
+    if (!(stage instanceof HTMLElement)) return
+    const box = stage.getBoundingClientRect()
+    if (box.width <= 0) return
+    const across = (event.clientX - box.left) / box.width
+    pointer = Math.max(-1, Math.min(1, (across - 0.5) * 2))
+  })
+  app.addEventListener('pointerleave', () => {
+    pointer = null
+  })
+  const step = (now: number): void => {
+    const idle = Math.sin(now / 900) * 0.72
+    const target = pointer === null ? idle : pointer
+    sway += (target - sway) * 0.14
+    const current = readScene()
+    if (current && Math.abs(sway - shown) > 0.004) {
+      shown = sway
+      current.style.setProperty('--sway', String(sway))
+    }
+    requestAnimationFrame(step)
+  }
+  requestAnimationFrame(step)
 }
 
 function readNames(app: HTMLElement): string[] {
