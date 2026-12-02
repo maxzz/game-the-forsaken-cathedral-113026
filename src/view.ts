@@ -1,6 +1,5 @@
 import cardUrl from '../assets/ui/action_card_frame.png'
 import bannerUrl from '../assets/ui/dialogue_banner.png'
-import dieUrl from '../assets/ui/die_limestone.png'
 import wardenUrl from '../assets/characters/opponent_warden.png'
 import locationUrl from '../assets/environment/location_cathedral.png'
 import farUrl from '../assets/environment/parallax_far.png'
@@ -197,7 +196,7 @@ function renderDice(player: Player, interactive: boolean): string {
     .map((die) => {
       const disabled = !interactive || die.spent ? 'disabled' : ''
       return `<button type="button" class="die ${die.spent ? 'spent' : ''}" data-command="spend-die" data-id="${die.id}" aria-label="Die showing ${die.face}" ${disabled}>
-        <img src="${dieUrl}" alt="" />
+        <i class="die-sprite" aria-hidden="true"></i>
         <span>${die.face}</span>
       </button>`
     })

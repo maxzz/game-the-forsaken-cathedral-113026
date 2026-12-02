@@ -18,11 +18,13 @@ async function boot(app: HTMLElement): Promise<void> {
   }
   let state: AppState = initialState()
   const syncIdle = bindIdle(app)
+  const syncRoll = bindRoll(app)
   const draw = (): void => {
     app.innerHTML = render(state)
     const log = app.querySelector('.log')
     if (log) log.scrollTop = log.scrollHeight
     syncIdle()
+    syncRoll()
   }
   app.addEventListener('click', (event) => {
     const source = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-command]') : null
@@ -92,6 +94,32 @@ function bindIdle(app: HTMLElement): () => void {
     active = pickNext(count, active)
     startedAt = performance.now()
     sync()
+  })
+  return sync
+}
+
+/** Must match the `die-roll` duration in style.css. */
+const ROLL_MS = 1330
+
+function bindRoll(app: HTMLElement): () => void {
+  const shownAt = new Map<number, number>()
+  const reduced = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const sync = (): void => {
+    const now = performance.now()
+    for (const die of app.querySelectorAll<HTMLElement>('.die[data-id]')) {
+      const id = Number(die.dataset.id)
+      const first = shownAt.get(id) ?? now
+      shownAt.set(id, first)
+      const elapsed = now - first
+      if (reduced() || elapsed >= ROLL_MS) continue
+      const sprite = die.querySelector<HTMLElement>('.die-sprite')
+      if (sprite && elapsed > 30) sprite.style.animationDelay = `${-elapsed}ms`
+      die.classList.add('is-rolling')
+    }
+  }
+  app.addEventListener('animationend', (event) => {
+    if (!(event.target instanceof HTMLElement) || event.animationName !== 'die-roll') return
+    event.target.closest('.die')?.classList.remove('is-rolling')
   })
   return sync
 }
