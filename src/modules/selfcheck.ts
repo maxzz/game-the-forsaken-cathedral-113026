@@ -40,15 +40,15 @@ function checkRound(): void {
   state = apply(state, { type: 'roll' }, scripted([0.5, 0.5, 0.5, 0.9, 0.4, 0]))
   const rolled = game(state)
   assert(rolled.phase === 'plan', 'roll should open planning')
-  assert(rolled.warden.block === 3, `held die should be guard 3, was ${rolled.warden.block}`)
+  assert(rolled.warden.block === 5, `held die should be guard 5, was ${rolled.warden.block}`)
   assert(rolled.opponentPlan?.cards[0]?.primary === true, 'the first die is the primary action')
-  assert(rolled.opponentPlan?.cards[0]?.name === 'Crush', 'a primary 6 should Crush')
+  assert(rolled.opponentPlan?.cards[0]?.name === 'Crush', 'a primary 11 should Crush')
   assert(rolled.opponentPlan?.cards.length === 1, 'the held die is not a second card')
   assert(rolled.log.some((line) => line.includes("warden's own guard")), 'preparation should say the guard is the warden’s')
 
   state = apply(state, { type: 'select-action', actionId: 4 })
   state = apply(state, { type: 'spend-die', dieId: 1000 })
-  assert(game(state).players[0]?.queue.length === 0, 'Judgment should refuse a 4')
+  assert(game(state).players[0]?.queue.length === 0, 'Judgment should refuse a 7')
   assert(
     game(state).log.some((line) => line.includes('Judgment needs a die')),
     'the tier refusal should be logged',
@@ -75,11 +75,11 @@ function checkRound(): void {
   assert(third?.kind === 'opponent' && third.primary, 'that action is primary')
 
   state = apply(state, { type: 'resolve-next' })
-  assert(game(state).warden.hp === 21, `first strike should poke through guard to 21, was ${game(state).warden.hp}`)
+  assert(game(state).warden.hp === 42, `first strike should poke through guard to 42, was ${game(state).warden.hp}`)
   state = apply(state, { type: 'resolve-next' })
-  assert(game(state).warden.hp === 17, `second strike should reach 17, was ${game(state).warden.hp}`)
+  assert(game(state).warden.hp === 35, `second strike should reach 35, was ${game(state).warden.hp}`)
   state = apply(state, { type: 'resolve-next' })
-  assert(game(state).players[0]?.hp === 9, `Crush should leave Ada at 9, was ${game(state).players[0]?.hp}`)
+  assert(game(state).players[0]?.hp === 19, `Crush should leave Ada at 19, was ${game(state).players[0]?.hp}`)
   state = apply(state, { type: 'resolve-next' })
   assert(game(state).phase === 'roll', 'the round should end on the roll')
   assert(game(state).round === 2, 'the next round should be 2')
@@ -119,7 +119,7 @@ function checkSimultaneousVictory(): void {
     warden: { ...base.warden, hp: 6, block: 0 },
     players: base.players.map((player) => ({ ...player, hp: RECKLESS_SELF, block: 0 })),
     steps: [
-      { kind: 'player', playerId: 1, actionId: 5, name: 'Reckless', face: 5 },
+      { kind: 'player', playerId: 1, actionId: 5, name: 'Reckless', face: 9 },
       { kind: 'end-round' },
     ],
   }
@@ -128,9 +128,9 @@ function checkSimultaneousVictory(): void {
   assert(resolved.players[0]?.hp === 0, 'the cost should drop the acolyte')
   assert(resolved.result?.kind === 'victory', 'victory takes precedence when both sides fall')
   assert(resolved.result?.simultaneous === true, 'the shared fall should be marked')
-  assert(5 + RECKLESS_BONUS === 9, 'the stand-in reckless bonus is part of this check')
-  assert(JUDGMENT_DAMAGE === 10, 'judgment stays a fixed stand-in')
-  assert(BRACE_BLOCK === 1, 'brace stays a one-block fallback')
+  assert(9 + RECKLESS_BONUS === 17, 'the stand-in reckless bonus is part of this check')
+  assert(JUDGMENT_DAMAGE === 20, 'judgment stays a fixed stand-in')
+  assert(BRACE_BLOCK === 2, 'brace stays a two-block fallback')
 }
 
 function checkRetarget(): void {

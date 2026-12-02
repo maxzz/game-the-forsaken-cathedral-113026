@@ -6,18 +6,21 @@ import type { ActionDef, Phase } from './types'
  * queues lock, the host confirms order each round) and leaves the
  * actual tiers, health, and damage unspecified. Do not treat these
  * values as design canon.
+ *
+ * The dice are d12. Health and flat amounts are twice the old d6 values,
+ * and a d6 tier t became 2t - 1, which keeps the odds of meeting it.
  */
-export const PLAYER_HP = 18
-export const WARDEN_HP_BASE = 22
-export const WARDEN_HP_PER_EXTRA_PLAYER = 10
+export const PLAYER_HP = 36
+export const WARDEN_HP_BASE = 44
+export const WARDEN_HP_PER_EXTRA_PLAYER = 20
 export const DICE_PER_PLAYER = 2
-export const HYMN_HEAL = 3
-export const JUDGMENT_DAMAGE = 10
-export const RECKLESS_BONUS = 4
-export const RECKLESS_SELF = 4
-export const CRUSH_BONUS = 3
-export const CRUSH_TIER = 4
-export const BRACE_BLOCK = 1
+export const HYMN_HEAL = 6
+export const JUDGMENT_DAMAGE = 20
+export const RECKLESS_BONUS = 8
+export const RECKLESS_SELF = 8
+export const CRUSH_BONUS = 6
+export const CRUSH_TIER = 7
+export const BRACE_BLOCK = 2
 export const SMITE_ID = 101
 export const CRUSH_ID = 102
 export const WARDEN_ID = 100
@@ -26,9 +29,9 @@ export const FIRST_DIE_ID = 1000
 export const PLAYER_ACTIONS: readonly ActionDef[] = [
   { id: 1, name: 'Strike', tier: 1, kind: 'strike', summary: 'Die as damage.' },
   { id: 2, name: 'Guard', tier: 1, kind: 'guard', summary: 'Die as block.' },
-  { id: 3, name: 'Hymn', tier: 4, kind: 'hymn', summary: 'Recover 3.' },
-  { id: 5, name: 'Reckless', tier: 5, kind: 'reckless', summary: 'Hit +4, lose 4.' },
-  { id: 4, name: 'Judgment', tier: 6, kind: 'judgment', summary: 'Deal 10.' },
+  { id: 3, name: 'Hymn', tier: 7, kind: 'hymn', summary: `Recover ${HYMN_HEAL}.` },
+  { id: 5, name: 'Reckless', tier: 9, kind: 'reckless', summary: `Hit +${RECKLESS_BONUS}, lose ${RECKLESS_SELF}.` },
+  { id: 4, name: 'Judgment', tier: 11, kind: 'judgment', summary: `Deal ${JUDGMENT_DAMAGE}.` },
 ]
 
 export function actionById(id: number): ActionDef {

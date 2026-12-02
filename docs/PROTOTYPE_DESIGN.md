@@ -27,11 +27,12 @@ The working title is unconfirmed. One encounter is the whole prototype: the nave
 
 These live only in `src/modules/config.ts`. They are here so a fight can be finished and judged. They are not approved tiers, health, or damage.
 
-- Each acolyte has 18 health and rolls 2d6.
-- The warden has 22 health, plus 10 for each acolyte after the first.
-- Strike deals the die. Guard blocks the die until the round ends. Hymn restores 3, from tier 4. Reckless deals the die + 4 and costs 4, from tier 5. Judgment deals 10 and needs a 6.
-- The warden’s primary die of 4 or more is Crush (die + 3). Every other used die is Smite (the die).
-- Brace, the fallback, grants 1 block.
+- The dice are d12. Health and flat amounts are twice the earlier d6 numbers, and a d6 tier t became 2t − 1, so each tier is met as often as before.
+- Each acolyte has 36 health and rolls 2d12.
+- The warden has 44 health, plus 20 for each acolyte after the first.
+- Strike deals the die. Guard blocks the die until the round ends. Hymn restores 6, from tier 7. Reckless deals the die + 8 and costs 8, from tier 9. Judgment deals 20 and needs an 11.
+- The warden’s primary die of 7 or more is Crush (die + 6). Every other used die is Smite (the die).
+- Brace, the fallback, grants 2 block.
 - Players act in the confirmed order, then the warden, primary first. The handoff does not say how the two sides interleave; this order is the prototype’s choice, so a visible preparation can be answered before the lock.
 
 ## How to play
@@ -63,7 +64,7 @@ Logic is in `src/modules/`. The page in `src/main.ts` and `src/view.ts` only dra
 | --- | --- |
 | `config.ts` | Stand-in numbers, action catalog, and the lines of dialogue |
 | `session.ts` | Names, the four-player cap, and the host |
-| `dice.ts` | d6 rolls and the warden’s variable pool |
+| `dice.ts` | d12 rolls and the warden’s variable pool |
 | `opponent.ts` | Visible preparation, primary die, held die |
 | `combat.ts` | One blow, fallback, victory and defeat |
 | `encounter.ts` | The round: dialogue, roll, plan, confirm, resolve |
@@ -78,9 +79,10 @@ Logic is in `src/modules/`. The page in `src/main.ts` and `src/view.ts` only dra
 - `assets/environment/location_cathedral.png` — roster and the campaign ending
 - `assets/environment/parallax_far.png`, `parallax_mid.png`, `parallax_near.png` — the nave
 - `assets/characters/player_acolyte.png`, `opponent_warden.png` — the two sides
-- `assets/ui/die_limestone.png`, `action_card_frame.png`, `dialogue_banner.png` — dice, cards, and dialogue
+- `assets/ui/die_d12_roll_sprites/die_d12_roll_atlas.png` — the d12: a 16-frame throw that plays when a die first appears, then rests on its last frame
+- `assets/ui/action_card_frame.png`, `dialogue_banner.png` — cards and dialogue
 
-`combat_floor.png` and `combat_stage.png` are not in the scene. The floor is a photograph and the stage is a second full nave; either one fights the three painted layers. The die’s carved pips are decoration: the number on top of the die is the roll.
+`combat_floor.png` and `combat_stage.png` are not in the scene. The floor is a photograph and the stage is a second full nave; either one fights the three painted layers. The d12’s faces are blank and every throw lands in the same pose: the script picks the face, and the number drawn on the front face is the roll. `die_d12.png` is a large still of the same die, and `die_limestone.png` is the retired d6.
 
 ## Out of this prototype
 
