@@ -19,6 +19,8 @@ export interface FighterArt {
   readonly attackMetrics: SheetMetrics
   /** Height of the standing figure inside an idle cell, in source pixels. */
   readonly figureHeight: number
+  /** Centre of the feet across an idle cell, in source pixels; the shadow falls there. */
+  readonly footX: number
   /** Attack frame on which the blow lands. */
   readonly impactFrame: number
   /** How far the fighter steps in while attacking. */
@@ -27,13 +29,19 @@ export interface FighterArt {
   readonly facing: 1 | -1
 }
 
+const SHADOW_ALPHA = 0.5
+const CONTACT_ALPHA = 0.85
+
 /** Shared body of the heroes and the warden: idle loop, attack, recoil, fall. */
 export abstract class Fighter extends Container {
   readonly figureHeight: number
   protected readonly body = new Container()
+  /** Shadow and selection ring: they follow the body's steps but stay on the floor. */
+  private readonly ground = new Container()
   private readonly idle: AnimatedSprite
   private readonly attack: AnimatedSprite
   private readonly shadow: Sprite
+  private readonly contact: Sprite
   private readonly ring: Sprite
   private readonly flash = new ColorMatrixFilter()
   private readonly grey = new ColorMatrixFilter()
@@ -48,19 +56,31 @@ export abstract class Fighter extends Container {
     super()
     this.figureHeight = height
     const baseScale = height / art.figureHeight
+    const cell = art.idle.frames[0]!.width
+    const footX = (art.footX - art.idleMetrics.anchorX * cell) * baseScale
 
     this.shadow = new Sprite(glowTexture())
     this.shadow.anchor.set(0.5)
     this.shadow.tint = 0x000000
-    this.shadow.alpha = 0.6
-    this.shadow.setSize(height * 0.62, height * 0.12)
+    this.shadow.alpha = SHADOW_ALPHA
+    this.shadow.setSize(height * 0.58, height * 0.1)
+    this.shadow.position.set(footX, -2)
+
+    this.contact = new Sprite(glowTexture())
+    this.contact.anchor.set(0.5)
+    this.contact.tint = 0x000000
+    this.contact.alpha = CONTACT_ALPHA
+    this.contact.setSize(height * 0.3, height * 0.035)
+    this.contact.position.set(footX, -1)
 
     this.ring = new Sprite(glowTexture())
     this.ring.anchor.set(0.5)
     this.ring.tint = 0xf2d78e
     this.ring.blendMode = 'add'
     this.ring.setSize(height * 0.7, height * 0.13)
+    this.ring.position.set(footX, -2)
     this.ring.alpha = 0
+    this.ground.addChild(this.shadow, this.contact, this.ring)
 
     this.idle = this.makeSprite(art.idle, art.idleMetrics, baseScale)
     this.idle.loop = true
@@ -77,7 +97,7 @@ export abstract class Fighter extends Container {
     this.grey.enabled = false
     this.body.filters = [...extraFilters, this.flash, this.grey]
     this.body.addChild(this.idle, this.attack)
-    this.addChild(this.shadow, this.ring, this.body)
+    this.addChild(this.ground, this.body)
   }
 
   get isFallen(): boolean {
@@ -113,11 +133,13 @@ export abstract class Fighter extends Container {
       const vars = { rotation: -0.1 * this.art.facing, y: 10, alpha: 0.82 }
       if (animate && !reducedMotion()) gsap.to(this.body, { ...vars, duration: 0.7, ease: 'power2.in' })
       else gsap.set(this.body, vars)
-      gsap.to(this.shadow, { alpha: 0.3, duration: 0.6 })
+      gsap.to(this.shadow, { alpha: SHADOW_ALPHA * 0.5, duration: 0.6 })
+      gsap.to(this.contact, { alpha: CONTACT_ALPHA * 0.5, duration: 0.6 })
     } else {
       this.idle.play()
       gsap.set(this.body, { rotation: 0, y: 0, alpha: 1 })
-      this.shadow.alpha = 0.6
+      this.shadow.alpha = SHADOW_ALPHA
+      this.contact.alpha = CONTACT_ALPHA
     }
   }
 
@@ -153,8 +175,8 @@ export abstract class Fighter extends Container {
       this.attack.gotoAndPlay(0)
       gsap
         .timeline()
-        .to(this.body, { x: facing * lunge, duration: 0.32, delay: 0.1, ease: 'power2.out' })
-        .to(this.body, { x: 0, duration: 0.4, delay: 0.35, ease: 'power2.inOut' })
+        .to([this.body, this.ground], { x: facing * lunge, duration: 0.32, delay: 0.1, ease: 'power2.out' })
+        .to([this.body, this.ground], { x: 0, duration: 0.4, delay: 0.35, ease: 'power2.inOut' })
     })
   }
 
@@ -173,7 +195,7 @@ export abstract class Fighter extends Container {
       },
     })
     if (reducedMotion()) return
-    gsap.fromTo(this.body, { x: push }, { x: 0, duration: 0.45, ease: 'elastic.out(1, 0.5)' })
+    gsap.fromTo([this.body, this.ground], { x: push }, { x: 0, duration: 0.45, ease: 'elastic.out(1, 0.5)' })
   }
 
   /** A brief lift and glow while a spell such as Hymn or Guard is spoken. */

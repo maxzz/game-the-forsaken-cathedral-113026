@@ -38,6 +38,7 @@ export class Acolyte extends Fighter {
         idleMetrics: { anchorX: 0.5, anchorY: 497 / 512, scale: 1 },
         attackMetrics: { anchorX: 0.498, anchorY: 475 / 512, scale: 472 / 450 },
         figureHeight: 472,
+        footX: 287,
         impactFrame: 6,
         lunge: 110,
         facing: 1,

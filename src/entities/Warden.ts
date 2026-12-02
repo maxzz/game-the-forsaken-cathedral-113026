@@ -14,6 +14,7 @@ export class Warden extends Fighter {
         idleMetrics: { anchorX: 0.57, anchorY: 486 / 512, scale: 1 },
         attackMetrics: { anchorX: 0.6, anchorY: 487 / 512, scale: 0.97 },
         figureHeight: 466,
+        footX: 254,
         impactFrame: 7,
         lunge: 150,
         facing: -1,
