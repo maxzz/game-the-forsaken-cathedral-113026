@@ -21,8 +21,12 @@ export interface PlanHandlers {
   hoverDie(dieId: number, hovered: boolean): void
 }
 
-const DIE_Y = 980
-const DIE_SIZE = 112
+const DIE_Y = 976
+/** A die's outline is about 8% wider than its size; the socket leaves room for that and the hover swell. */
+const DIE_SIZE = 104
+const SOCKET_RADIUS = 68
+const QUEUE_DIE_SIZE = 38
+const QUEUE_SOCKET_RADIUS = 24
 const CARD_WIDTH = 150
 const CARDS_X = 466
 const QUEUE_X = 1316
@@ -77,16 +81,16 @@ export class PlanPanel extends Container implements DockPanel {
 
     player.dice.forEach((die, index) => {
       const { x, y } = PlanPanel.diceSlot(index)
-      const glow = new Graphics().circle(x, y, DIE_SIZE * 0.62).fill({ color: COLORS.goldBright, alpha: 0.28 })
+      const glow = new Graphics().circle(x, y, SOCKET_RADIUS + 6).fill({ color: COLORS.goldBright, alpha: 0.28 })
       glow.blendMode = 'add'
       glow.alpha = 0
       const ring = new Graphics()
-        .circle(x, y, DIE_SIZE * 0.56)
+        .circle(x, y, SOCKET_RADIUS)
         .fill({ color: 0x04050a, alpha: 0.75 })
-        .circle(x, y, DIE_SIZE * 0.56)
+        .circle(x, y, SOCKET_RADIUS)
         .stroke({ width: 2, color: COLORS.gold, alpha: 0.6 })
       const hit = new Container({ eventMode: 'static', cursor: 'pointer' })
-      hit.hitArea = new Circle(x, y, DIE_SIZE * 0.55)
+      hit.hitArea = new Circle(x, y, SOCKET_RADIUS)
       hit.accessible = true
       hit.accessibleType = 'button'
       hit.accessibleTitle = `Die showing ${die.face}`
@@ -120,7 +124,7 @@ export class PlanPanel extends Container implements DockPanel {
 
   /** Small die beside queue row `index`. */
   static queueSlot(index: number): { x: number; y: number; size: number } {
-    return { x: QUEUE_X + 30, y: QUEUE_Y + index * QUEUE_ROW + QUEUE_ROW_HEIGHT / 2, size: 46 }
+    return { x: QUEUE_X + 30, y: QUEUE_Y + index * QUEUE_ROW + QUEUE_ROW_HEIGHT / 2, size: QUEUE_DIE_SIZE }
   }
 
   update(game: Game): void {
@@ -214,7 +218,11 @@ export class PlanPanel extends Container implements DockPanel {
         .fill({ color: 0x0b0e18, alpha: 0.9 })
         .roundRect(0, 0, 548, QUEUE_ROW_HEIGHT, 10)
         .stroke({ width: 1, color: COLORS.gold, alpha: 0.3 })
-      const socket = new Graphics().circle(30, mid, 24).fill({ color: 0x04050a })
+      const socket = new Graphics()
+        .circle(30, mid, QUEUE_SOCKET_RADIUS)
+        .fill({ color: 0x04050a })
+        .circle(30, mid, QUEUE_SOCKET_RADIUS)
+        .stroke({ width: 1.5, color: COLORS.gold, alpha: 0.45 })
       const action = actionById(entry.actionId)
       const glyph = new Sprite(icon(ACTION_ICON[action.kind]))
       glyph.anchor.set(0.5)

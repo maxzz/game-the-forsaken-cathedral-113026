@@ -118,7 +118,7 @@ export class HealthPlate extends Container {
 
   /** Local point above the plate where this fighter's small dice line up. */
   diceRowY(): number {
-    return -26
+    return -32
   }
 
   update(state: PlateState, animate: boolean): void {

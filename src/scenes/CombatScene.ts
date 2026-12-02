@@ -108,7 +108,7 @@ export class CombatScene implements Scene {
     this.director = new DiceDirector(context.dice.world, (playerId, index, count) => {
       const plate = this.plates.get(playerId)!
       const y = plate.y - plate.plateHeight + plate.diceRowY()
-      return { x: plate.x + (index - (count - 1) / 2) * 46, y, size: 42 }
+      return { x: plate.x + (index - (count - 1) / 2) * 62, y, size: 54 }
     })
 
     this.view.addChild(

@@ -14,8 +14,11 @@ export class D12Die {
   private readonly faceMaterial: MeshStandardMaterial
   private readonly trimMaterial: MeshStandardMaterial
   private readonly baseTrim: Color
+  /** Without a glow map this tints the whole face; with one, it lights only the numerals. */
+  private readonly faceEmissive: Color
 
   constructor(shape: BufferGeometry, atlas: FaceAtlas, look: DieLook) {
+    this.faceEmissive = atlas.glow ? new Color(0.95, 0.88, 1) : new Color(0, 0, 0)
     this.faceMaterial = new MeshStandardMaterial({
       map: atlas.map,
       bumpMap: atlas.bump,
@@ -24,7 +27,9 @@ export class D12Die {
       metalnessMap: atlas.surface,
       roughness: 1,
       metalness: 1,
-      envMapIntensity: look.style === 'warden' ? 1.3 : 0.9,
+      envMapIntensity: look.style === 'warden' ? 0.5 : 0.9,
+      emissiveMap: atlas.glow,
+      emissive: this.faceEmissive.clone(),
     })
     this.baseTrim = new Color(look.trim)
     this.trimMaterial = new MeshStandardMaterial({
@@ -42,12 +47,13 @@ export class D12Die {
   setGlow(amount: number): void {
     const glow = Math.max(0, Math.min(1, amount))
     this.trimMaterial.emissive.setRGB(0.55 * glow, 0.38 * glow, 0.12 * glow)
-    this.faceMaterial.emissive.setRGB(0.12 * glow, 0.1 * glow, 0.06 * glow)
+    this.faceMaterial.emissive.copy(this.faceEmissive).add(new Color(0.12 * glow, 0.1 * glow, 0.06 * glow))
   }
 
   /** Darkens a die that cannot pay for the chosen card. */
   setDim(dim: boolean): void {
     this.faceMaterial.color.setScalar(dim ? 0.42 : 1)
+    this.faceMaterial.emissiveIntensity = dim ? 0.4 : 1
     this.trimMaterial.color.copy(this.baseTrim).multiplyScalar(dim ? 0.45 : 1)
   }
 

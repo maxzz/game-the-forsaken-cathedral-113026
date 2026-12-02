@@ -4,7 +4,8 @@ import { disposeChildren } from '../../game/motion'
 import { COLORS, displayStyle, label, uiStyle } from '../../game/theme'
 
 const WIDTH = 430
-const HEIGHT = 212
+/** Ends above the dice that sit over the first acolyte's plate. */
+const HEIGHT = 184
 const PADDING = 16
 const HEADER = 34
 

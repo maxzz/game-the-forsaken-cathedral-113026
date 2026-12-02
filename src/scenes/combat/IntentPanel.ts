@@ -5,12 +5,16 @@ import { disposeChildren } from '../../game/motion'
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from '../../game/theme'
 import type { Game, OpponentPlan } from '../../modules/types'
 
-const X = 1046
+const X = 1032
 const Y = 232
-const WIDTH = 336
+const WIDTH = 350
 const HEADER = 44
-const ROW = 68
-const DIE_X = 48
+const ROW = 80
+const DIE_X = 54
+/** A die's outline is about 8% wider than its size; the socket leaves room for that and the resolve pulse. */
+const DIE_SIZE = 54
+const SOCKET_RADIUS = 38
+const TEXT_X = 150
 
 interface Row {
   readonly view: Container
@@ -36,7 +40,7 @@ export class IntentPanel extends Container {
 
   /** Where die `index` of the warden's pool rests, in design pixels. */
   static dieHome(index: number): { x: number; y: number; size: number } {
-    return { x: X + DIE_X, y: Y + HEADER + ROW * index + ROW / 2, size: 52 }
+    return { x: X + DIE_X, y: Y + HEADER + ROW * index + ROW / 2, size: DIE_SIZE }
   }
 
   update(game: Game, done: ReadonlySet<number>): void {
@@ -71,27 +75,27 @@ export class IntentPanel extends Container {
       const view = new Container()
       view.y = HEADER + ROW * index
       const socket = new Graphics()
-        .circle(DIE_X, ROW / 2, 31)
+        .circle(DIE_X, ROW / 2, SOCKET_RADIUS)
         .fill({ color: 0x05060a, alpha: 0.85 })
-        .circle(DIE_X, ROW / 2, 31)
+        .circle(DIE_X, ROW / 2, SOCKET_RADIUS)
         .stroke({ width: 1.5, color: COLORS.gold, alpha: 0.6 })
       const card = plan.cards[index]
       const held = !card
       const glyph = new Sprite(icon(held ? 'guard' : card.primary && card.name === 'Crush' ? 'crush' : 'attack'))
       glyph.anchor.set(0.5)
       glyph.setSize(40)
-      glyph.position.set(106, ROW / 2)
+      glyph.position.set(TEXT_X - 32, ROW / 2)
       const target = card ? game.players.find((player) => player.id === card.targetId) : undefined
       const title = label(
         held ? `Guard ${face}` : `${card.name} ${card.damage}`,
         displayStyle(20, { fill: held ? COLORS.guard : card.primary ? 0xffc2b4 : COLORS.ink, dropShadow: SHADOW }),
       )
-      title.position.set(136, ROW / 2 - 24)
+      title.position.set(TEXT_X, ROW / 2 - 24)
       const detail = label(
         held ? 'Held die · the warden’s own guard' : `${card.primary ? 'Primary' : 'Follow-up'} → ${target?.name ?? 'nobody'}`,
         uiStyle(15, { fill: COLORS.muted }),
       )
-      detail.position.set(137, ROW / 2 + 2)
+      detail.position.set(TEXT_X + 1, ROW / 2 + 2)
       view.addChild(socket, glyph, title, detail)
       this.body.addChild(view)
       gsap.from(view, { alpha: 0, x: 20, duration: 0.3, delay: 0.15 + index * 0.08 })
