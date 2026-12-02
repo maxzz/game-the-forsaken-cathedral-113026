@@ -12,11 +12,14 @@ export interface FaceAtlas {
   readonly bump: Texture
   /** Roughness in green, metalness in blue, as three.js reads them. */
   readonly surface: Texture
+  /** Light the numerals give off themselves, so they read in any lighting; null for painted numerals. */
+  readonly glow: Texture | null
 }
 
 interface StyleSpec {
   readonly stoneFilter: string
   readonly ink: readonly [string, string, string]
+  /** Drawn under the fill in the ink's own darkness, so the strokes read heavier than the font. */
   readonly inkEdge: string
   readonly inkEdgeWidth: number
   readonly glow: string | null
@@ -25,26 +28,27 @@ interface StyleSpec {
   readonly inkMetalness: number
 }
 
+/** Pale stone takes near-black ink; dark obsidian takes pale numerals that also glow. */
 const STYLES: Record<DieStyle, StyleSpec> = {
   acolyte: {
-    stoneFilter: 'sepia(0.65) brightness(0.76) contrast(1.22) saturate(0.95)',
-    ink: ['#6e2a1c', '#44140c', '#220905'],
-    inkEdge: 'rgba(236, 196, 112, 0.95)',
-    inkEdgeWidth: 5,
+    stoneFilter: 'sepia(0.6) brightness(0.8) contrast(1.15) saturate(0.9)',
+    ink: ['#3d140b', '#240a05', '#140402'],
+    inkEdge: 'rgba(24, 8, 4, 0.95)',
+    inkEdgeWidth: 7,
     glow: null,
     stoneRoughness: 0.78,
-    inkRoughness: 0.42,
+    inkRoughness: 0.5,
     inkMetalness: 0,
   },
   warden: {
-    stoneFilter: 'brightness(2.1) contrast(1.15) saturate(1.25)',
-    ink: ['#ffffff', '#cdd3ea', '#7a7f9c'],
-    inkEdge: 'rgba(30, 20, 60, 0.9)',
-    inkEdgeWidth: 2.5,
-    glow: 'rgba(176, 132, 255, 0.75)',
-    stoneRoughness: 0.34,
-    inkRoughness: 0.24,
-    inkMetalness: 1,
+    stoneFilter: 'brightness(0.9) contrast(1.15) saturate(1.3)',
+    ink: ['#ffffff', '#f1ecff', '#d3c8ff'],
+    inkEdge: 'rgba(8, 4, 20, 0.95)',
+    inkEdgeWidth: 8,
+    glow: 'rgba(196, 160, 255, 0.95)',
+    stoneRoughness: 0.64,
+    inkRoughness: 0.3,
+    inkMetalness: 0,
   },
 }
 
@@ -54,13 +58,19 @@ export function paintFaceAtlas(style: DieStyle, stone: CanvasImageSource & { wid
   const color = createCanvas()
   const bump = createCanvas()
   const surface = createCanvas()
+  const glow = spec.glow ? createCanvas() : null
   const colorCtx = color.getContext('2d')!
   const bumpCtx = bump.getContext('2d')!
   const surfaceCtx = surface.getContext('2d')!
+  const glowCtx = glow?.getContext('2d') ?? null
   bumpCtx.fillStyle = '#ffffff'
   bumpCtx.fillRect(0, 0, bump.width, bump.height)
   surfaceCtx.fillStyle = `rgb(0, ${Math.round(spec.stoneRoughness * 255)}, 0)`
   surfaceCtx.fillRect(0, 0, surface.width, surface.height)
+  if (glowCtx) {
+    glowCtx.fillStyle = '#000000'
+    glowCtx.fillRect(0, 0, glow!.width, glow!.height)
+  }
 
   for (const face of geometry.faces) {
     const x = (face.index % ATLAS_COLUMNS) * CELL
@@ -70,12 +80,14 @@ export function paintFaceAtlas(style: DieStyle, stone: CanvasImageSource & { wid
     paintNumber(colorCtx, glyph, spec)
     paintBump(bumpCtx, glyph)
     paintSurface(surfaceCtx, glyph, spec)
+    if (glowCtx) paintGlow(glowCtx, glyph, spec.glow!)
   }
 
   return {
     map: toTexture(color, true),
     bump: toTexture(bump, false),
     surface: toTexture(surface, false),
+    glow: glow ? toTexture(glow, true) : null,
   }
 }
 
@@ -130,11 +142,12 @@ interface Glyph {
 
 function layoutGlyph(ctx: CanvasRenderingContext2D, value: number, cx: number, cy: number): Glyph {
   const text = String(value)
-  let size = CELL * (text.length > 1 ? 0.36 : 0.42)
+  let size = CELL * (text.length > 1 ? 0.5 : 0.58)
   let font = `700 ${size}px Cinzel, Palatino, serif`
   ctx.font = font
   let metrics = ctx.measureText(text)
-  const limit = CELL * 0.56
+  /** The face's inscribed circle spans about 0.79 of a cell; two digits stay inside it. */
+  const limit = CELL * 0.64
   if (metrics.width > limit) {
     size *= limit / metrics.width
     font = `700 ${size}px Cinzel, Palatino, serif`
@@ -204,6 +217,19 @@ function paintNumber(ctx: CanvasRenderingContext2D, glyph: Glyph, spec: StyleSpe
     draw()
     ctx.shadowBlur = 0
     ctx.shadowColor = 'transparent'
+  })
+  ctx.restore()
+}
+
+function paintGlow(ctx: CanvasRenderingContext2D, glyph: Glyph, color: string): void {
+  ctx.save()
+  glyphPath(ctx, glyph, (draw) => {
+    ctx.shadowColor = color
+    ctx.shadowBlur = 22
+    ctx.fillStyle = '#ffffff'
+    draw()
+    ctx.shadowBlur = 0
+    draw()
   })
   ctx.restore()
 }
