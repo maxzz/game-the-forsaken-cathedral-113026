@@ -14,6 +14,81 @@ function painted(key: string, width: number, height: number, paint: (ctx: Canvas
   return texture
 }
 
+/** Where the dark middle of a framed image may be cut away, in source pixels from its edges. */
+export interface Hollow {
+  readonly x: number
+  readonly y: number
+  readonly radius: number
+}
+
+/** Pixels darker than this are the plate's middle; up to `RIM_LUMA` they fade, as the frame's soft inner rim. */
+const HOLLOW_LUMA = 52
+const RIM_LUMA = 96
+
+/**
+ * A copy of a framed image with its dark middle cut out, so a fill drawn beneath reaches the frame exactly.
+ * The cut floods out from `seed` (a dark pixel, the centre by default) and never leaves the rounded `hollow` rectangle.
+ */
+export function hollowTexture(
+  key: string,
+  image: CanvasImageSource & { width: number; height: number },
+  hollow: Hollow,
+  seed = { x: image.width >> 1, y: image.height >> 1 },
+): Texture {
+  const { width, height } = image
+  return painted(key, width, height, (ctx) => {
+    ctx.drawImage(image, 0, 0)
+    const pixels = ctx.getImageData(0, 0, width, height)
+    const data = pixels.data
+    const right = width - hollow.x
+    const bottom = height - hollow.y
+    const within = (x: number, y: number): boolean => {
+      if (x < hollow.x || x >= right || y < hollow.y || y >= bottom) return false
+      const cx = Math.min(Math.max(x, hollow.x + hollow.radius), right - hollow.radius)
+      const cy = Math.min(Math.max(y, hollow.y + hollow.radius), bottom - hollow.radius)
+      return (x - cx) ** 2 + (y - cy) ** 2 <= hollow.radius ** 2
+    }
+    const luma = (p: number): number => data[p * 4]! * 0.3 + data[p * 4 + 1]! * 0.59 + data[p * 4 + 2]! * 0.11
+    const cleared = new Uint8Array(width * height)
+    const seen = new Uint8Array(width * height)
+    const start = seed.y * width + seed.x
+    const stack = [start]
+    seen[start] = 1
+    while (stack.length > 0) {
+      const p = stack.pop()!
+      const l = luma(p)
+      if (l >= HOLLOW_LUMA) {
+        if (l < RIM_LUMA) data[p * 4 + 3] = Math.round(data[p * 4 + 3]! * ((l - HOLLOW_LUMA) / (RIM_LUMA - HOLLOW_LUMA)))
+        continue
+      }
+      data[p * 4 + 3] = 0
+      cleared[p] = 1
+      const x = p % width
+      const y = (p - x) / width
+      for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]] as const) {
+        const n = ny * width + nx
+        if (seen[n] || !within(nx, ny) || data[n * 4 + 3]! < 200) continue
+        seen[n] = 1
+        stack.push(n)
+      }
+    }
+    // Bright specks in the stone's grain stop the flood; any pixel walled in by cut pixels goes too.
+    for (let pass = 0; pass < 2; pass += 1) {
+      for (let y = 1; y < height - 1; y += 1) {
+        for (let x = 1; x < width - 1; x += 1) {
+          const p = y * width + x
+          if (cleared[p] || !within(x, y)) continue
+          const around = cleared[p - 1]! + cleared[p + 1]! + cleared[p - width]! + cleared[p + width]!
+          if (around < 3) continue
+          data[p * 4 + 3] = 0
+          cleared[p] = 1
+        }
+      }
+    }
+    ctx.putImageData(pixels, 0, 0)
+  })
+}
+
 /** White radial falloff, for light, glow and sparks. Tint it. */
 export function glowTexture(): Texture {
   return painted('glow', 256, 256, (ctx) => {

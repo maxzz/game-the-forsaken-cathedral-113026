@@ -6,6 +6,15 @@ import { fogTexture } from '../ui/softTextures'
 import { Candelabra } from './Candelabra'
 import { MoonBeam } from './MoonBeam'
 
+const FAR_HEIGHT = 940
+/** Where the far hall's floor meets its back wall, as a share of the picture's height. */
+const FAR_FLOOR_LINE = 0.86
+/** How far below that line the fighters' feet sit. Feet on the line read as floating against the wall. */
+const FLOOR_DEPTH = 44
+const MID_HEIGHT = 960
+/** The mid pillars stand between the far wall and the fighters, so their bases sit between the two lines. */
+const MID_BASE_DEPTH = 18
+
 interface Layer {
   readonly view: Container
   readonly baseX: number
@@ -33,9 +42,8 @@ export class NaveBackdrop {
     far.addChild(new Sprite(farTexture))
     this.beam = new MoonBeam(farTexture.width * 0.555, farTexture.height * 0.24, farTexture.height * 0.78)
     far.addChild(this.beam)
-    const farScale = 1000 / farTexture.height
-    far.scale.set(farScale)
-    this.addLayer(this.back, far, -40, 30)
+    far.scale.set(FAR_HEIGHT / farTexture.height)
+    this.addLayer(this.back, far, groundY - FLOOR_DEPTH - FAR_FLOOR_LINE * FAR_HEIGHT, 30)
 
     this.fog = new TilingSprite({ texture: fogTexture(), width: 2400, height: 360 })
     this.fog.position.set(-240, groundY - 300)
@@ -45,8 +53,8 @@ export class NaveBackdrop {
 
     const midTexture = texture('mid')
     const mid = new Sprite(midTexture)
-    mid.scale.set(1060 / midTexture.height)
-    this.addLayer(this.back, mid, groundY + 88 - 1060, 70)
+    mid.scale.set(MID_HEIGHT / midTexture.height)
+    this.addLayer(this.back, mid, groundY - MID_BASE_DEPTH - MID_HEIGHT, 70)
 
     const nearTexture = texture('near')
     const near = new Container()

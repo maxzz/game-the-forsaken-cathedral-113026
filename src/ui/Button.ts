@@ -1,9 +1,9 @@
 import { gsap } from 'gsap'
 import { Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, type Text, type Texture } from 'pixi.js'
-import { texture } from '../game/assets'
+import { imageOf, texture } from '../game/assets'
 import { audio } from '../game/audio'
 import { COLORS, SHADOW, displayStyle, label } from '../game/theme'
-import { SOFT_RECT_BORDER, softRectTexture } from './softTextures'
+import { SOFT_RECT_BORDER, hollowTexture, softRectTexture, type Hollow } from './softTextures'
 
 export type ButtonVariant = 'primary' | 'secondary'
 
@@ -19,6 +19,11 @@ export interface ButtonOptions {
 
 /** The plate is 220 px tall; every part of a button scales from that. */
 const PLATE_HEIGHT = 220
+const PLATE_SLICE = { x: 74, y: 62 }
+/** Must stay inside the frame's outer edge and the corner slices, so the fill beneath is never seen outside it. */
+const PLATE_HOLLOW: Hollow = { x: 8, y: 22, radius: 30 }
+/** The ornament is a strip of the plate's top edge; below its frame band is plate interior. */
+const ORNAMENT_HOLLOW: Hollow = { x: 0, y: 0, radius: 0 }
 
 export class Button extends Container {
   readonly variant: ButtonVariant
@@ -55,10 +60,10 @@ export class Button extends Container {
 
     const plate = new NineSliceSprite({
       texture: texture('button'),
-      leftWidth: 74,
-      rightWidth: 74,
-      topHeight: 62,
-      bottomHeight: 62,
+      leftWidth: PLATE_SLICE.x,
+      rightWidth: PLATE_SLICE.x,
+      topHeight: PLATE_SLICE.y,
+      bottomHeight: PLATE_SLICE.y,
       width: width / k,
       height: PLATE_HEIGHT,
     })
@@ -66,8 +71,9 @@ export class Button extends Container {
     this.face.addChild(plate)
 
     if (this.variant === 'primary') {
+      const { x, y, radius } = PLATE_HOLLOW
       const warm = new Graphics()
-        .roundRect(26 * k, 30 * k, width - 52 * k, height - 60 * k, 16 * k)
+        .roundRect(x * k, y * k, width - 2 * x * k, height - 2 * y * k, radius * k)
         .fill(
           new FillGradient({
             type: 'linear',
@@ -82,9 +88,21 @@ export class Button extends Container {
           }),
         )
       warm.alpha = 0.9
-      this.face.addChild(warm)
+      const frame = new NineSliceSprite({
+        texture: hollowTexture('button-frame', imageOf('button'), PLATE_HOLLOW),
+        leftWidth: PLATE_SLICE.x,
+        rightWidth: PLATE_SLICE.x,
+        topHeight: PLATE_SLICE.y,
+        bottomHeight: PLATE_SLICE.y,
+        width: width / k,
+        height: PLATE_HEIGHT,
+      })
+      frame.scale.set(k)
+      this.face.addChild(warm, frame)
+      const ornamentArt = imageOf('buttonOrnament')
+      const ornamentTexture = hollowTexture('button-ornament', ornamentArt, ORNAMENT_HOLLOW, { x: 8, y: ornamentArt.height - 4 })
       for (const flip of [1, -1]) {
-        const ornament = new Sprite(texture('buttonOrnament'))
+        const ornament = new Sprite(ornamentTexture)
         ornament.anchor.set(0.5, 0)
         ornament.scale.set(k, k * flip)
         ornament.position.set(width / 2, flip === 1 ? 0 : height)
