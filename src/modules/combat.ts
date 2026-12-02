@@ -40,10 +40,11 @@ export function buildSteps(game: Game): Step[] {
         actionId: action.actionId,
         name: action.name,
         face: action.face,
+        dieId: action.dieId,
       })
     }
   }
-  for (const card of game.opponentPlan?.cards ?? []) {
+  game.opponentPlan?.cards.forEach((card, dieIndex) => {
     steps.push({
       kind: 'opponent',
       cardId: card.cardId,
@@ -52,8 +53,9 @@ export function buildSteps(game: Game): Step[] {
       targetId: card.targetId,
       primary: card.primary,
       damage: card.damage,
+      dieIndex,
     })
-  }
+  })
   steps.push({ kind: 'end-round' })
   return steps
 }
