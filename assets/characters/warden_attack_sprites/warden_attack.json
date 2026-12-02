@@ -1,0 +1,22 @@
+{
+  "frames": {
+    "warden_attack_00": {"frame": {"x": 0, "y": 0, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_01": {"frame": {"x": 512, "y": 0, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_02": {"frame": {"x": 1024, "y": 0, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_03": {"frame": {"x": 1536, "y": 0, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_04": {"frame": {"x": 0, "y": 512, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_05": {"frame": {"x": 512, "y": 512, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_06": {"frame": {"x": 1024, "y": 512, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_07": {"frame": {"x": 1536, "y": 512, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_08": {"frame": {"x": 0, "y": 1024, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_09": {"frame": {"x": 512, "y": 1024, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_10": {"frame": {"x": 1024, "y": 1024, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_11": {"frame": {"x": 1536, "y": 1024, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_12": {"frame": {"x": 0, "y": 1536, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_13": {"frame": {"x": 512, "y": 1536, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_14": {"frame": {"x": 1024, "y": 1536, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80},
+    "warden_attack_15": {"frame": {"x": 1536, "y": 1536, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 80}
+  },
+  "animations": {"warden_attack": ["warden_attack_00", "warden_attack_01", "warden_attack_02", "warden_attack_03", "warden_attack_04", "warden_attack_05", "warden_attack_06", "warden_attack_07", "warden_attack_08", "warden_attack_09", "warden_attack_10", "warden_attack_11", "warden_attack_12", "warden_attack_13", "warden_attack_14", "warden_attack_15"]},
+  "meta": {"app": "vargHQ/skills gpt-image-sprite-sheet slice.sh", "version": "1.0", "image": "warden_attack_atlas.png", "format": "RGBA8888", "size": {"w": 2048, "h": 2048}, "scale": "1", "grid": {"cols": 4, "rows": 4, "cellWidth": 512, "cellHeight": 512}, "frameRate": 12}
+}

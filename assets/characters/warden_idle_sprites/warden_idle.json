@@ -1,0 +1,22 @@
+{
+  "frames": {
+    "warden_idle_00": {"frame": {"x": 0, "y": 0, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_01": {"frame": {"x": 512, "y": 0, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_02": {"frame": {"x": 1024, "y": 0, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_03": {"frame": {"x": 1536, "y": 0, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_04": {"frame": {"x": 0, "y": 512, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_05": {"frame": {"x": 512, "y": 512, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_06": {"frame": {"x": 1024, "y": 512, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_07": {"frame": {"x": 1536, "y": 512, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_08": {"frame": {"x": 0, "y": 1024, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_09": {"frame": {"x": 512, "y": 1024, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_10": {"frame": {"x": 1024, "y": 1024, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_11": {"frame": {"x": 1536, "y": 1024, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_12": {"frame": {"x": 0, "y": 1536, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_13": {"frame": {"x": 512, "y": 1536, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_14": {"frame": {"x": 1024, "y": 1536, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130},
+    "warden_idle_15": {"frame": {"x": 1536, "y": 1536, "w": 512, "h": 512}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 512, "h": 512}, "sourceSize": {"w": 512, "h": 512}, "duration": 130}
+  },
+  "animations": {"warden_idle": ["warden_idle_00", "warden_idle_01", "warden_idle_02", "warden_idle_03", "warden_idle_04", "warden_idle_05", "warden_idle_06", "warden_idle_07", "warden_idle_08", "warden_idle_09", "warden_idle_10", "warden_idle_11", "warden_idle_12", "warden_idle_13", "warden_idle_14", "warden_idle_15"]},
+  "meta": {"app": "vargHQ/skills gpt-image-sprite-sheet slice.sh", "version": "1.0", "image": "warden_idle_atlas.png", "format": "RGBA8888", "size": {"w": 2048, "h": 2048}, "scale": "1", "grid": {"cols": 4, "rows": 4, "cellWidth": 512, "cellHeight": 512}, "frameRate": 8}
+}

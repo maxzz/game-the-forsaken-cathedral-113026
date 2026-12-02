@@ -53,6 +53,7 @@ export type Step =
       readonly actionId: number
       readonly name: string
       readonly face: number
+      readonly dieId: number
     }
   | {
       readonly kind: 'opponent'
@@ -62,6 +63,8 @@ export type Step =
       readonly targetId: number
       readonly primary: boolean
       readonly damage: number
+      /** Index into `OpponentPlan.faces`. */
+      readonly dieIndex: number
     }
   | { readonly kind: 'end-round' }
 
