@@ -1,14 +1,14 @@
-import { Container, Graphics, Sprite } from 'pixi.js';
-import { ACTION_ICON, icon } from '../../game/assets';
-import { disposeChildren } from '../../game/motion';
-import { COLORS, SHADOW, displayStyle, label, uiStyle } from '../../game/theme';
-import { buildSteps, describeStep } from '../../modules/combat';
-import { actionById } from '../../modules/config';
-import { hostOf, playerById } from '../../modules/state';
-import type { Game } from '../../modules/types';
-import { Button } from '../../ui/Button';
-import { IconButton } from '../../ui/IconButton';
-import type { DockPanel } from './Dock';
+import { Container, Graphics, Sprite } from "pixi.js";
+import { ACTION_ICON, icon } from "../../game/assets";
+import { disposeChildren } from "../../game/motion";
+import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
+import { buildSteps, describeStep } from "../../modules/combat";
+import { actionById } from "../../modules/config";
+import { hostOf, playerById } from "../../modules/state";
+import { type Game } from "../../modules/types";
+import { Button } from "../../ui/Button";
+import { IconButton } from "../../ui/IconButton";
+import { type DockPanel } from "./Dock";
 
 export interface ConfirmHandlers {
     moveTurn(index: number, dir: -1 | 1): void;

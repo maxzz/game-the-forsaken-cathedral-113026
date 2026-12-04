@@ -1,13 +1,13 @@
-import { gsap } from 'gsap';
-import { Container, Graphics, Rectangle, Sprite, type Text } from 'pixi.js';
-import { texture } from '../../game/assets';
-import { reducedMotion } from '../../game/motion';
-import { COLORS, SHADOW, displayStyle, label, uiStyle } from '../../game/theme';
-import { dialogueLines } from '../../modules/encounter';
-import { hostOf } from '../../modules/state';
-import type { Game } from '../../modules/types';
-import { Button } from '../../ui/Button';
-import { fadeTexture } from '../../ui/softTextures';
+import { gsap } from "gsap";
+import { Container, Graphics, Rectangle, Sprite, type Text } from "pixi.js";
+import { texture } from "../../game/assets";
+import { reducedMotion } from "../../game/motion";
+import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
+import { dialogueLines } from "../../modules/encounter";
+import { hostOf } from "../../modules/state";
+import { type Game } from "../../modules/types";
+import { Button } from "../../ui/Button";
+import { fadeTexture } from "../../ui/softTextures";
 
 const CHARS_PER_SECOND = 52;
 

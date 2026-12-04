@@ -1,6 +1,6 @@
-import { gsap } from 'gsap';
-import type { Container } from 'pixi.js';
-import { SHADOW, displayStyle, label } from '../game/theme';
+import { gsap } from "gsap";
+import { type Container } from "pixi.js";
+import { SHADOW, displayStyle, label } from "../game/theme";
 
 export interface FloatOptions {
     readonly size?: number;

@@ -1,8 +1,8 @@
-import { gsap } from 'gsap';
-import { AnimatedSprite, ColorMatrixFilter, Container, Sprite, type Filter } from 'pixi.js';
-import type { Animation } from '../game/assets';
-import { reducedMotion } from '../game/motion';
-import { glowTexture } from '../ui/softTextures';
+import { gsap } from "gsap";
+import { AnimatedSprite, ColorMatrixFilter, Container, Sprite, type Filter } from "pixi.js";
+import { type Animation } from "../game/assets";
+import { reducedMotion } from "../game/motion";
+import { glowTexture } from "../ui/softTextures";
 
 /** Where the feet sit in a 512 px cell, and how a sheet is scaled to match the idle sheet. */
 export interface SheetMetrics {

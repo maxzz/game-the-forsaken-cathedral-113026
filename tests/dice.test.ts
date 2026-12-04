@@ -1,7 +1,7 @@
-import { Quaternion, Vector3 } from 'three';
-import { describe, expect, it } from 'vitest';
-import { buildD12, facingFace, presentFace, symmetryCarrying } from '../src/dice/d12Geometry';
-import { mulberry32, simulateThrow, type ThrowRequest } from '../src/dice/throwSimulation';
+import { Quaternion, Vector3 } from "three";
+import { describe, expect, it } from "vitest";
+import { buildD12, facingFace, presentFace, symmetryCarrying } from "../src/dice/d12Geometry";
+import { mulberry32, simulateThrow, type ThrowRequest } from "../src/dice/throwSimulation";
 
 const geometry = buildD12(1);
 

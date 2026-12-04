@@ -1,4 +1,4 @@
-import { Text, type TextStyleOptions } from 'pixi.js';
+import { Text, type TextStyleOptions } from "pixi.js";
 
 export const COLORS = {
     ink: 0xf3ead8,

@@ -1,8 +1,8 @@
-import { gsap } from 'gsap';
-import { Container, FillGradient, Graphics, Sprite, type Text } from 'pixi.js';
-import { icon } from '../game/assets';
-import { disposeChildren } from '../game/motion';
-import { COLORS, SHADOW, displayStyle, label, uiStyle } from '../game/theme';
+import { gsap } from "gsap";
+import { Container, FillGradient, Graphics, Sprite, type Text } from "pixi.js";
+import { icon } from "../game/assets";
+import { disposeChildren } from "../game/motion";
+import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../game/theme";
 
 export interface PlateState {
     readonly hp: number;

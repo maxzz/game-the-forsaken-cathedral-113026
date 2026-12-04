@@ -1,12 +1,12 @@
-import { gsap } from 'gsap';
-import { Container, Graphics, Sprite } from 'pixi.js';
-import { icon } from '../../game/assets';
-import { dispose } from '../../game/motion';
-import { COLORS, SHADOW, displayStyle, label, uiStyle } from '../../game/theme';
-import type { Game } from '../../modules/types';
-import { Button } from '../../ui/Button';
-import { Panel } from '../../ui/Panel';
-import { glowTexture } from '../../ui/softTextures';
+import { gsap } from "gsap";
+import { Container, Graphics, Sprite } from "pixi.js";
+import { icon } from "../../game/assets";
+import { dispose } from "../../game/motion";
+import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
+import { type Game } from "../../modules/types";
+import { Button } from "../../ui/Button";
+import { Panel } from "../../ui/Panel";
+import { glowTexture } from "../../ui/softTextures";
 
 /** The victory overlay after the closing dialogue. */
 export class ResultsOverlay extends Container {

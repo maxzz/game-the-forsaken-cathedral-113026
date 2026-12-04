@@ -11,10 +11,10 @@ import {
     selectAction,
     skipDialogue,
     spendDie,
-} from './encounter';
-import { defaultRng, type Rng } from './rng';
-import { moveName, normalizeRoster } from './session';
-import type { AppState, Command, Game } from './types';
+} from "./encounter";
+import { defaultRng, type Rng } from "./rng";
+import { moveName, normalizeRoster } from "./session";
+import { type AppState, type Command, type Game } from "./types";
 
 export function initialState(): AppState {
     return { screen: 'roster', names: ['Acolyte'] };

@@ -19,12 +19,12 @@ import {
     WebGLRenderer,
     type BufferGeometry,
     type Texture,
-} from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { D12Die, buildDieGeometry, type DieLook } from './D12Die';
-import { buildD12, faceByValue, presentFace, type D12Face, type D12Geometry } from './d12Geometry';
-import { paintFaceAtlas, type DieStyle, type FaceAtlas } from './faceAtlas';
-import { mulberry32, simulateThrow, type ThrowPlan, type ThrowSide } from './throwSimulation';
+} from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { D12Die, buildDieGeometry, type DieLook } from "./D12Die";
+import { buildD12, faceByValue, presentFace, type D12Face, type D12Geometry } from "./d12Geometry";
+import { paintFaceAtlas, type DieStyle, type FaceAtlas } from "./faceAtlas";
+import { mulberry32, simulateThrow, type ThrowPlan, type ThrowSide } from "./throwSimulation";
 
 export const DESIGN_WIDTH = 1920;
 export const DESIGN_HEIGHT = 1080;

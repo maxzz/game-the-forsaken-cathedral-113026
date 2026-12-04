@@ -1,5 +1,5 @@
-import { gsap } from 'gsap';
-import type { Container } from 'pixi.js';
+import { gsap } from "gsap";
+import { type Container } from "pixi.js";
 
 const query = window.matchMedia('(prefers-reduced-motion: reduce)');
 

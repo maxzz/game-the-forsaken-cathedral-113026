@@ -1,15 +1,15 @@
-import { gsap } from 'gsap';
-import { Circle, Container, Graphics, Sprite, type Text } from 'pixi.js';
-import { ActionCard } from '../../entities/ActionCard';
-import { ACTION_ICON, icon } from '../../game/assets';
-import { disposeChildren } from '../../game/motion';
-import { COLORS, SHADOW, displayStyle, label, uiStyle } from '../../game/theme';
-import { PLAYER_ACTIONS, actionById } from '../../modules/config';
-import { playerById } from '../../modules/state';
-import type { Game, Player } from '../../modules/types';
-import { Button } from '../../ui/Button';
-import { IconButton } from '../../ui/IconButton';
-import type { DockPanel } from './Dock';
+import { gsap } from "gsap";
+import { Circle, Container, Graphics, Sprite, type Text } from "pixi.js";
+import { ActionCard } from "../../entities/ActionCard";
+import { ACTION_ICON, icon } from "../../game/assets";
+import { disposeChildren } from "../../game/motion";
+import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
+import { PLAYER_ACTIONS, actionById } from "../../modules/config";
+import { playerById } from "../../modules/state";
+import { type Game, type Player } from "../../modules/types";
+import { Button } from "../../ui/Button";
+import { IconButton } from "../../ui/IconButton";
+import { type DockPanel } from "./Dock";
 
 export interface PlanHandlers {
     selectAction(actionId: number): void;

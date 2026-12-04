@@ -5,10 +5,10 @@ import {
     RECKLESS_BONUS,
     RECKLESS_SELF,
     actionById,
-} from './config';
-import type { Rng } from './rng';
-import { livingPlayers, playerById, pushLog, updatePlayer, updateWarden } from './state';
-import type { Game, Player, Step } from './types';
+} from "./config";
+import { type Rng } from "./rng";
+import { livingPlayers, playerById, pushLog, updatePlayer, updateWarden } from "./state";
+import { type Game, type Player, type Step } from "./types";
 
 export interface Hit {
     readonly hp: number;

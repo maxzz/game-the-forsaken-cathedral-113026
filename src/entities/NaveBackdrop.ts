@@ -1,10 +1,10 @@
-import { gsap } from 'gsap';
-import { Container, Sprite, TilingSprite } from 'pixi.js';
-import { texture } from '../game/assets';
-import { reducedMotion } from '../game/motion';
-import { fogTexture } from '../ui/softTextures';
-import { Candelabra } from './Candelabra';
-import { MoonBeam } from './MoonBeam';
+import { gsap } from "gsap";
+import { Container, Sprite, TilingSprite } from "pixi.js";
+import { texture } from "../game/assets";
+import { reducedMotion } from "../game/motion";
+import { fogTexture } from "../ui/softTextures";
+import { Candelabra } from "./Candelabra";
+import { MoonBeam } from "./MoonBeam";
 
 const FAR_HEIGHT = 940;
 /** Where the far hall's floor meets its back wall, as a share of the picture's height. */

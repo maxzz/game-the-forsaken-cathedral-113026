@@ -8,14 +8,14 @@ import {
     WARDEN_ID,
     actionById,
     wardenMaxHp,
-} from './config';
-import { applyStep, buildSteps, judge, partyAndWardenDown } from './combat';
-import { rollFaces } from './dice';
-import { createOpponentPlan, describePlan } from './opponent';
-import type { Rng } from './rng';
-import { createPlayers } from './session';
-import { activePlayer, hostOf, playerById, pushLog, updatePlayer } from './state';
-import type { Die, DialogueKind, Game, Phase, Result } from './types';
+} from "./config";
+import { applyStep, buildSteps, judge, partyAndWardenDown } from "./combat";
+import { rollFaces } from "./dice";
+import { createOpponentPlan, describePlan } from "./opponent";
+import { type Rng } from "./rng";
+import { createPlayers } from "./session";
+import { activePlayer, hostOf, playerById, pushLog, updatePlayer } from "./state";
+import { type Die, type DialogueKind, type Game, type Phase, type Result } from "./types";
 
 export function beginGame(names: readonly string[]): Game {
     const players = createPlayers(names, PLAYER_HP);

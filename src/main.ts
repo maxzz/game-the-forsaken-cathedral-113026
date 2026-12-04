@@ -1,10 +1,10 @@
-import '@fontsource/cinzel/500.css';
-import '@fontsource/cinzel/700.css';
-import '@fontsource/outfit/400.css';
-import '@fontsource/outfit/500.css';
-import '@fontsource/outfit/600.css';
-import './style.css';
-import { GameApp } from './game/GameApp';
+import "@fontsource/cinzel/500.css";
+import "@fontsource/cinzel/700.css";
+import "@fontsource/outfit/400.css";
+import "@fontsource/outfit/500.css";
+import "@fontsource/outfit/600.css";
+import "./style.css";
+import { GameApp } from "./game/GameApp";
 
 const root = document.querySelector('#app');
 if (!(root instanceof HTMLElement)) throw new Error('Missing #app');

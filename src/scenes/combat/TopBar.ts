@@ -1,10 +1,10 @@
-import { Container, Sprite, type Text } from 'pixi.js';
-import { audio } from '../../game/audio';
-import { COLORS, SHADOW, displayStyle, label, uiStyle } from '../../game/theme';
-import { PHASE_CAPTION } from '../../modules/config';
-import type { Game } from '../../modules/types';
-import { IconButton } from '../../ui/IconButton';
-import { fadeTexture } from '../../ui/softTextures';
+import { Container, Sprite, type Text } from "pixi.js";
+import { audio } from "../../game/audio";
+import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
+import { PHASE_CAPTION } from "../../modules/config";
+import { type Game } from "../../modules/types";
+import { IconButton } from "../../ui/IconButton";
+import { fadeTexture } from "../../ui/softTextures";
 
 /** Round, host and what the phase asks for, with the sound and chronicle toggles. */
 export class TopBar extends Container {

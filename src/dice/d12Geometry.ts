@@ -1,4 +1,4 @@
-import { Euler, Matrix4, Quaternion, Vector3 } from 'three';
+import { Euler, Matrix4, Quaternion, Vector3 } from "three";
 
 const PHI = (1 + Math.sqrt(5)) / 2;
 

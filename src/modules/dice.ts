@@ -1,4 +1,4 @@
-import type { Rng } from './rng';
+import { type Rng } from "./rng";
 
 export function d12(rng: Rng): number {
     return 1 + Math.floor(rng.next() * 12);

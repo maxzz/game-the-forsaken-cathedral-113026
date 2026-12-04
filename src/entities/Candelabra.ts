@@ -1,5 +1,5 @@
-import { Container, Sprite } from 'pixi.js';
-import { glowTexture } from '../ui/softTextures';
+import { Container, Sprite } from "pixi.js";
+import { glowTexture } from "../ui/softTextures";
 
 /**
  * Light for the candelabra painted into the near layer: a warm halo and three flames that

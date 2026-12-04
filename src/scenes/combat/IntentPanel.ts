@@ -1,9 +1,9 @@
-import { gsap } from 'gsap';
-import { Container, Graphics, Sprite } from 'pixi.js';
-import { icon } from '../../game/assets';
-import { disposeChildren } from '../../game/motion';
-import { COLORS, SHADOW, displayStyle, label, uiStyle } from '../../game/theme';
-import type { Game, OpponentPlan } from '../../modules/types';
+import { gsap } from "gsap";
+import { Container, Graphics, Sprite } from "pixi.js";
+import { icon } from "../../game/assets";
+import { disposeChildren } from "../../game/motion";
+import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
+import { type Game, type OpponentPlan } from "../../modules/types";
 
 const X = 1032;
 const Y = 232;

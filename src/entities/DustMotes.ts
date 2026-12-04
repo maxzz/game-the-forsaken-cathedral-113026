@@ -1,5 +1,5 @@
-import { Container, Sprite } from 'pixi.js';
-import { glowTexture } from '../ui/softTextures';
+import { Container, Sprite } from "pixi.js";
+import { glowTexture } from "../ui/softTextures";
 
 interface Mote {
     readonly sprite: Sprite;

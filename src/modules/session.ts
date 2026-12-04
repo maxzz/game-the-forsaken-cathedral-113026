@@ -1,4 +1,4 @@
-import type { Player } from './types';
+import { type Player } from "./types";
 
 export function sanitizeName(raw: string, index: number): string {
     const cleaned = raw.replace(/\s+/g, ' ').trim().slice(0, 24);

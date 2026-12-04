@@ -1,8 +1,8 @@
-import type { Container } from 'pixi.js';
-import type { DiceLayer } from '../dice/DiceLayer';
-import type { Store } from '../game/Store';
-import type { Viewport } from '../game/Viewport';
-import type { AppState, Command } from '../modules/types';
+import { type Container } from "pixi.js";
+import { type DiceLayer } from "../dice/DiceLayer";
+import { type Store } from "../game/Store";
+import { type Viewport } from "../game/Viewport";
+import { type AppState, type Command } from "../modules/types";
 
 export interface SceneContext {
     readonly store: Store;

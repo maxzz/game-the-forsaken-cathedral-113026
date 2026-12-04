@@ -1,5 +1,5 @@
-import { Container, FillGradient, Graphics } from 'pixi.js';
-import { COLORS } from '../game/theme';
+import { Container, FillGradient, Graphics } from "pixi.js";
+import { COLORS } from "../game/theme";
 
 /** The shaft of moonlight from the broken rose window, breathing slowly. */
 export class MoonBeam extends Container {

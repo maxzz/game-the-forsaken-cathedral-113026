@@ -1,6 +1,6 @@
-import { ColorMatrixFilter } from 'pixi.js';
-import { animation } from '../game/assets';
-import { Fighter } from './Fighter';
+import { ColorMatrixFilter } from "pixi.js";
+import { animation } from "../game/assets";
+import { Fighter } from "./Fighter";
 
 /**
  * Duplicate acolytes are told apart by palette (handoff, section 9). The first keeps the painted

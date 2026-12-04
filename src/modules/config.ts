@@ -1,4 +1,4 @@
-import type { ActionDef, Phase } from './types';
+import { type ActionDef, type Phase } from "./types";
 
 /**
  * Every number and formula in this file is a prototype stand-in.

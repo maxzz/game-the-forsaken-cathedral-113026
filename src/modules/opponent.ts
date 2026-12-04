@@ -1,8 +1,8 @@
-import { CRUSH_BONUS, CRUSH_ID, CRUSH_TIER, SMITE_ID } from './config';
-import { opponentDiceCount, rollFaces } from './dice';
-import type { Rng } from './rng';
-import { livingPlayers } from './state';
-import type { Game, OpponentPlan, PlannedCard } from './types';
+import { CRUSH_BONUS, CRUSH_ID, CRUSH_TIER, SMITE_ID } from "./config";
+import { opponentDiceCount, rollFaces } from "./dice";
+import { type Rng } from "./rng";
+import { livingPlayers } from "./state";
+import { type Game, type OpponentPlan, type PlannedCard } from "./types";
 
 export function createOpponentPlan(game: Game, rng: Rng): OpponentPlan {
     const living = livingPlayers(game);

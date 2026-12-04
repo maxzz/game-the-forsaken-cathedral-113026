@@ -1,4 +1,4 @@
-import { Texture } from 'pixi.js';
+import { Texture } from "pixi.js";
 
 const cache = new Map<string, Texture>();
 

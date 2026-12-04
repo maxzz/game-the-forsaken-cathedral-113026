@@ -1,8 +1,8 @@
-import { Container, type Text } from 'pixi.js';
-import { COLORS, SHADOW, displayStyle, label, uiStyle } from '../../game/theme';
-import type { Game } from '../../modules/types';
-import { Button } from '../../ui/Button';
-import type { DockPanel } from './Dock';
+import { Container, type Text } from "pixi.js";
+import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
+import { type Game } from "../../modules/types";
+import { Button } from "../../ui/Button";
+import { type DockPanel } from "./Dock";
 
 /** Start of a round: one button throws every die at once, the warden's included. */
 export class RollPanel extends Container implements DockPanel {

@@ -1,8 +1,8 @@
-import { gsap } from 'gsap';
-import { Container, FillGradient, Graphics, Sprite } from 'pixi.js';
-import { reducedMotion } from '../game/motion';
-import { COLORS } from '../game/theme';
-import { glowTexture } from '../ui/softTextures';
+import { gsap } from "gsap";
+import { Container, FillGradient, Graphics, Sprite } from "pixi.js";
+import { reducedMotion } from "../game/motion";
+import { COLORS } from "../game/theme";
+import { glowTexture } from "../ui/softTextures";
 
 function particle(layer: Container, x: number, y: number, size: number, tint: number): Sprite {
     const sprite = new Sprite(glowTexture());

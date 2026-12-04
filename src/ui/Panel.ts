@@ -1,6 +1,6 @@
-import { Container, Graphics, NineSliceSprite, type Text } from 'pixi.js';
-import { texture } from '../game/assets';
-import { COLORS, SHADOW, displayStyle, label } from '../game/theme';
+import { Container, Graphics, NineSliceSprite, type Text } from "pixi.js";
+import { texture } from "../game/assets";
+import { COLORS, SHADOW, displayStyle, label } from "../game/theme";
 
 export interface PanelOptions {
     readonly width: number;

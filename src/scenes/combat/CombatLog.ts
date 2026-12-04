@@ -1,7 +1,7 @@
-import { gsap } from 'gsap';
-import { Container, Graphics, Rectangle, type Text } from 'pixi.js';
-import { disposeChildren } from '../../game/motion';
-import { COLORS, displayStyle, label, uiStyle } from '../../game/theme';
+import { gsap } from "gsap";
+import { Container, Graphics, Rectangle, type Text } from "pixi.js";
+import { disposeChildren } from "../../game/motion";
+import { COLORS, displayStyle, label, uiStyle } from "../../game/theme";
 
 const WIDTH = 430;
 /** Ends above the dice that sit over the first acolyte's plate. */
