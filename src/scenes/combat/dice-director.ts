@@ -8,8 +8,8 @@ import { wait } from "../../game/motion";
 import { COLORS, SHADOW, displayStyle, label } from "../../game/theme";
 import { actionById } from "../../modules/8-config";
 import { type Game } from "../../modules/9-types";
-import { IntentPanel } from "./intent-panel";
-import { PlanPanel } from "./plan-panel";
+import { IntentPanel } from "./1-container-intent-panel";
+import { PlanPanel } from "./1-container-plan-panel";
 
 /** Where a fighter's small dice line up, supplied by the scene that owns the plates. */
 export type PlateSlot = (playerId: number, index: number, count: number) => { x: number; y: number; size: number; };

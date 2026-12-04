@@ -4,7 +4,7 @@ import { COLORS, displayStyle, label, uiStyle } from "../../game/theme";
 import { describeStep } from "../../modules/combat";
 import { type Game } from "../../modules/9-types";
 import { Button } from "../../ui/button";
-import { type DockPanel } from "./dock";
+import { type DockPanel } from "./1-container-dock";
 
 export interface ResolveHandlers {
     next(): void;

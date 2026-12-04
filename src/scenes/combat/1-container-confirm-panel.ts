@@ -8,7 +8,7 @@ import { hostOf, playerById } from "../../modules/state";
 import { type Game } from "../../modules/9-types";
 import { Button } from "../../ui/button";
 import { IconButton } from "../../ui/icon-button";
-import { type DockPanel } from "./dock";
+import { type DockPanel } from "./1-container-dock";
 
 export interface ConfirmHandlers {
     moveTurn(index: number, dir: -1 | 1): void;

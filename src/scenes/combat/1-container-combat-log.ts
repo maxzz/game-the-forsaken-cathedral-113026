@@ -9,6 +9,8 @@ const HEIGHT = 184;
 const PADDING = 16;
 const HEADER = 34;
 
+//---------------------------------------------------------------------------
+
 /** The chronicle: every line the rules wrote, newest at the bottom, older ones fading. */
 export class CombatLog extends Container {
     private readonly lines = new Container();

@@ -16,18 +16,18 @@ import { type AppState, type Command, type Game, type Step } from "../modules/9-
 import { floatText } from "../ui/floating-text";
 import { vignetteTexture } from "../ui/soft-textures";
 import { Toast } from "../ui/toast";
-import { CombatLog } from "./combat/combat-log";
-import { ConfirmPanel } from "./combat/confirm-panel";
-import { DialogueOverlay, type DialogueHandlers } from "./combat/dialogue-overlay";
+import { CombatLog } from "./combat/1-container-combat-log";
+import { ConfirmPanel } from "./combat/1-container-confirm-panel";
+import { DialogueOverlay, type DialogueHandlers } from "./combat/1-container-dialogue-overlay";
 import { DiceDirector } from "./combat/dice-director";
-import { Dock } from "./combat/dock";
-import { IntentPanel } from "./combat/intent-panel";
+import { Dock } from "./combat/1-container-dock";
+import { IntentPanel } from "./combat/1-container-intent-panel";
 import { ACOLYTE_HEIGHT, GROUND_Y, WARDEN_HEIGHT, WARDEN_X, acolytePlateWidth, acolyteX } from "./combat/layout";
-import { PlanPanel } from "./combat/plan-panel";
-import { ResolvePanel } from "./combat/resolve-panel";
-import { ResultsOverlay } from "./combat/results-overlay";
-import { RollPanel } from "./combat/roll-panel";
-import { TopBar } from "./combat/top-bar";
+import { PlanPanel } from "./combat/1-container-plan-panel";
+import { ResolvePanel } from "./combat/1-container-resolve-panel";
+import { ResultsOverlay } from "./combat/1-container-results-overlay";
+import { RollPanel } from "./combat/1-container-roll-panel";
+import { TopBar } from "./combat/1-container-top-bar";
 import { type Scene, type SceneContext } from "./scene";
 
 /** Distance from the target at which each side stops its run; the attack's own lunge closes the rest. */
