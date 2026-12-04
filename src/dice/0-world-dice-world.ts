@@ -95,6 +95,8 @@ export interface DiceWorldAssets {
     readonly tray: Texture;
 }
 
+//---------------------------------------------------------------------------
+
 export class DiceWorld {
     readonly canvas = document.createElement('canvas');
     /** Called for each audible collision while a throw plays, 0..1. */
@@ -529,6 +531,8 @@ export class DiceWorld {
         }
     }
 }
+
+//---------------------------------------------------------------------------
 
 function lerp(a: number, b: number, t: number): number {
     return a + (b - a) * t;

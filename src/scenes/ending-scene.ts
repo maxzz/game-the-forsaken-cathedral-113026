@@ -4,7 +4,7 @@ import { DustMotes } from "../entities/0-container-dust-motes";
 import { icon, texture } from "../game/8-assets-images";
 import { dispose, reducedMotion } from "../game/motion";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../game/theme";
-import { type AppState } from "../modules/types";
+import { type AppState } from "../modules/9-types";
 import { Button } from "../ui/button";
 import { Panel } from "../ui/panel";
 import { vignetteTexture } from "../ui/soft-textures";

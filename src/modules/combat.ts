@@ -5,10 +5,10 @@ import {
     RECKLESS_BONUS,
     RECKLESS_SELF,
     actionById,
-} from "./config";
-import { type Rng } from "./rng";
+} from "./8-config";
+import { type Rng } from "./u-rng";
 import { livingPlayers, playerById, pushLog, updatePlayer, updateWarden } from "./state";
-import { type Game, type Player, type Step } from "./types";
+import { type Game, type Player, type Step } from "./9-types";
 
 export interface Hit {
     readonly hp: number;
@@ -16,6 +16,8 @@ export interface Hit {
     readonly dealt: number;
     readonly absorbed: number;
 }
+
+//---------------------------------------------------------------------------
 
 export function applyDamage(hp: number, block: number, amount: number): Hit {
     const absorbed = Math.min(Math.max(block, 0), Math.max(amount, 0));
@@ -27,6 +29,8 @@ export function applyDamage(hp: number, block: number, amount: number): Hit {
         absorbed,
     };
 }
+
+//---------------------------------------------------------------------------
 
 export function buildSteps(game: Game): Step[] {
     const steps: Step[] = [];
@@ -69,6 +73,8 @@ export function describeStep(game: Game, step: Step): string {
     const lead = step.primary ? 'Primary · ' : '';
     return `${lead}Warden · ${step.cardName} · ${step.damage} · ${target?.name ?? 'nobody'}`;
 }
+
+//---------------------------------------------------------------------------
 
 /** Victory if the warden is down. A fallen party is defeat only while the warden still stands. */
 export function judge(game: Game): 'victory' | 'defeat' | null {

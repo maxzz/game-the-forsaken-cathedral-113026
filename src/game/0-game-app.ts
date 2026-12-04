@@ -3,7 +3,7 @@ import { Application, Container, Graphics, Text } from "pixi.js";
 import { TextureLoader } from "three";
 import { DiceLayer } from "../dice/1-container-dice-layer";
 import { DiceWorld } from "../dice/0-world-dice-world";
-import { type AppState, type Command } from "../modules/types";
+import { type AppState, type Command } from "../modules/9-types";
 import { CombatScene } from "../scenes/combat-scene";
 import { EndingScene } from "../scenes/ending-scene";
 import { RosterScene } from "../scenes/roster-scene";

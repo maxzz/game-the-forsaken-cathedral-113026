@@ -1,6 +1,6 @@
 import { Container, type Text } from "pixi.js";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
-import { type Game } from "../../modules/types";
+import { type Game } from "../../modules/9-types";
 import { Button } from "../../ui/button";
 import { type DockPanel } from "./dock";
 

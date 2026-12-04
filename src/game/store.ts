@@ -1,6 +1,6 @@
 import { apply, initialState } from "../modules/app";
-import { defaultRng, type Rng } from "../modules/rng";
-import { type AppState, type Command } from "../modules/types";
+import { defaultRng, type Rng } from "../modules/u-rng";
+import { type AppState, type Command } from "../modules/9-types";
 
 export type StoreListener = (next: AppState, previous: AppState, command: Command) => void;
 

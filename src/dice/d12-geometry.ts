@@ -28,6 +28,8 @@ export interface D12Geometry {
 /** The low value of each opposite pair, in the order the pairs are met. */
 const PAIR_VALUES = [1, 5, 3, 6, 2, 4] as const;
 
+//---------------------------------------------------------------------------
+
 export function buildD12(circumradius = 1): D12Geometry {
     const raw: Vector3[] = [];
     for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) raw.push(new Vector3(x, y, z));

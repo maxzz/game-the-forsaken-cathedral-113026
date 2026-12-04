@@ -5,7 +5,7 @@ import { reducedMotion } from "../../game/motion";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
 import { dialogueLines } from "../../modules/encounter";
 import { hostOf } from "../../modules/state";
-import { type Game } from "../../modules/types";
+import { type Game } from "../../modules/9-types";
 import { Button } from "../../ui/button";
 import { fadeTexture } from "../../ui/soft-textures";
 

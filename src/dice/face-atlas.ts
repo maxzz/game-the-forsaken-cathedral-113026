@@ -52,6 +52,8 @@ const STYLES: Record<DieStyle, StyleSpec> = {
     },
 };
 
+//---------------------------------------------------------------------------
+
 /** Face `i` of the geometry is painted into cell `i`, read left to right, top to bottom. */
 export function paintFaceAtlas(style: DieStyle, stone: CanvasImageSource & { width: number; height: number; }, geometry: D12Geometry): FaceAtlas {
     const spec = STYLES[style];

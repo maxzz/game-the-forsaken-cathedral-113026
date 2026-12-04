@@ -3,7 +3,7 @@ import { Container, Graphics, Sprite } from "pixi.js";
 import { icon } from "../../game/8-assets-images";
 import { disposeChildren } from "../../game/motion";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
-import { type Game, type OpponentPlan } from "../../modules/types";
+import { type Game, type OpponentPlan } from "../../modules/9-types";
 
 const X = 1032;
 const Y = 232;

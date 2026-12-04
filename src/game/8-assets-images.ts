@@ -34,7 +34,7 @@ import iconLocked from "../../assets/ui/icons/locked.webp";
 import iconReckless from "../../assets/ui/icons/reckless.webp";
 import panel from "../../assets/ui/panel_frame.webp";
 import logo from "../../assets/ui/title_logo.webp";
-import { type ActionKind } from "../modules/types";
+import { type ActionKind } from "../modules/9-types";
 
 const IMAGES = {
     far,

@@ -1,4 +1,4 @@
-import { type Game, type Player, type Warden } from "./types";
+import { type Game, type Player, type Warden } from "./9-types";
 
 export function playerById(game: Game, id: number): Player {
     const player = game.players.find((candidate) => candidate.id === id);

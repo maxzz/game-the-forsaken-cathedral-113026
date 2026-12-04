@@ -1,6 +1,8 @@
 import { CanvasSource, Container, Sprite, Texture } from "pixi.js";
 import { DESIGN_HEIGHT, DESIGN_WIDTH, type DiceWorld } from "./0-world-dice-world";
 
+//---------------------------------------------------------------------------
+
 /** Shows the three.js dice inside the Pixi stage as one sprite that covers the design area. */
 export class DiceLayer extends Container {
     private readonly source: CanvasSource;

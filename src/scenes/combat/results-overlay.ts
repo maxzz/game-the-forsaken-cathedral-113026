@@ -3,7 +3,7 @@ import { Container, Graphics, Sprite } from "pixi.js";
 import { icon } from "../../game/8-assets-images";
 import { dispose } from "../../game/motion";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
-import { type Game } from "../../modules/types";
+import { type Game } from "../../modules/9-types";
 import { Button } from "../../ui/button";
 import { Panel } from "../../ui/panel";
 import { glowTexture } from "../../ui/soft-textures";

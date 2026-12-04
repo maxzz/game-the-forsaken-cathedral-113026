@@ -10,9 +10,9 @@ import { flameBurst, healMotes, holyBeam, shake, slashArc, sparks, wardFlash } f
 import { audio } from "../game/8-assets-audio";
 import { dispose, reducedMotion, tween, wait } from "../game/motion";
 import { COLORS } from "../game/theme";
-import { actionById } from "../modules/config";
+import { actionById } from "../modules/8-config";
 import { playerById } from "../modules/state";
-import { type AppState, type Command, type Game, type Step } from "../modules/types";
+import { type AppState, type Command, type Game, type Step } from "../modules/9-types";
 import { floatText } from "../ui/floating-text";
 import { vignetteTexture } from "../ui/soft-textures";
 import { Toast } from "../ui/toast";

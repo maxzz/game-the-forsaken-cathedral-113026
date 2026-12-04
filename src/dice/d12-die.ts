@@ -2,6 +2,8 @@ import { BufferGeometry, Color, Float32BufferAttribute, Group, Mesh, MeshStandar
 import { type D12Geometry } from "./d12-geometry";
 import { ATLAS_COLUMNS, ATLAS_ROWS, type DieStyle, type FaceAtlas } from "./face-atlas";
 
+//---------------------------------------------------------------------------
+
 export interface DieLook {
     readonly style: DieStyle;
     /** Colour of the metal rim. Acolytes differ by palette; the warden's dice are dark silver. */
@@ -63,6 +65,8 @@ export class D12Die {
         this.root.removeFromParent();
     }
 }
+
+//---------------------------------------------------------------------------
 
 /**
  * Faces are inset pentagons (material 0, mapped into the atlas). Between them, rounded bands

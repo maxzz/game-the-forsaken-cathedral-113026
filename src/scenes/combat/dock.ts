@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import { Container } from "pixi.js";
 import { dispose } from "../../game/motion";
-import { type Game } from "../../modules/types";
+import { type Game } from "../../modules/9-types";
 import { Panel } from "../../ui/panel";
 import { DOCK_TOP } from "./layout";
 

@@ -1,4 +1,4 @@
-import { type ActionDef, type Phase } from "./types";
+import { type ActionDef, type Phase } from "./9-types";
 
 /**
  * Every number and formula in this file is a prototype stand-in.
@@ -34,6 +34,8 @@ export const PLAYER_ACTIONS: readonly ActionDef[] = [
     { id: 4, name: 'Judgment', tier: 11, kind: 'judgment', summary: `Deal ${JUDGMENT_DAMAGE}.` },
 ];
 
+//---------------------------------------------------------------------------
+
 export function actionById(id: number): ActionDef {
     const found = PLAYER_ACTIONS.find((action) => action.id === id);
     if (!found) throw new Error(`Unknown action ${id}`);
@@ -43,6 +45,8 @@ export function actionById(id: number): ActionDef {
 export function wardenMaxHp(playerCount: number): number {
     return WARDEN_HP_BASE + Math.max(0, playerCount - 1) * WARDEN_HP_PER_EXTRA_PLAYER;
 }
+
+//---------------------------------------------------------------------------
 
 export const INTRO_LINES = [
     'Moonlight falls through the broken rose. The warden of the nave does not kneel.',

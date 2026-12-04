@@ -6,8 +6,8 @@ import { WARDEN_DICE_TRIM } from "../../entities/2-fighter-warden";
 import { audio } from "../../game/8-assets-audio";
 import { wait } from "../../game/motion";
 import { COLORS, SHADOW, displayStyle, label } from "../../game/theme";
-import { actionById } from "../../modules/config";
-import { type Game } from "../../modules/types";
+import { actionById } from "../../modules/8-config";
+import { type Game } from "../../modules/9-types";
 import { IntentPanel } from "./intent-panel";
 import { PlanPanel } from "./plan-panel";
 

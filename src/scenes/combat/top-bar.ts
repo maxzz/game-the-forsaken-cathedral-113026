@@ -1,8 +1,8 @@
 import { Container, Sprite, type Text } from "pixi.js";
 import { audio } from "../../game/8-assets-audio";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
-import { PHASE_CAPTION } from "../../modules/config";
-import { type Game } from "../../modules/types";
+import { PHASE_CAPTION } from "../../modules/8-config";
+import { type Game } from "../../modules/9-types";
 import { IconButton } from "../../ui/icon-button";
 import { fadeTexture } from "../../ui/soft-textures";
 
