@@ -1,11 +1,11 @@
 import { gsap } from "gsap";
 import { Container, Graphics, Sprite } from "pixi.js";
-import { Acolyte } from "../entities/acolyte";
-import { DustMotes } from "../entities/dust-motes";
-import { type Fighter } from "../entities/fighter";
-import { HealthPlate, type Threat } from "../entities/health-plate";
+import { Acolyte } from "../entities/2-fighter-acolyte";
+import { DustMotes } from "../entities/0-container-dust-motes";
+import { type Fighter } from "../entities/0-container-fighter";
+import { HealthPlate, type Threat } from "../entities/0-container-health-plate";
 import { NaveBackdrop } from "../entities/nave-backdrop";
-import { Warden } from "../entities/warden";
+import { Warden } from "../entities/2-fighter-warden";
 import { flameBurst, healMotes, holyBeam, shake, slashArc, sparks, wardFlash } from "../fx/effects";
 import { audio } from "../game/8-assets-audio";
 import { dispose, reducedMotion, tween, wait } from "../game/motion";

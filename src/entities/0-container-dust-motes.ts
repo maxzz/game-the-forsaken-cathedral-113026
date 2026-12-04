@@ -10,6 +10,8 @@ interface Mote {
     readonly baseAlpha: number;
 }
 
+//---------------------------------------------------------------------------
+
 /** Dust drifting through the moonlight. */
 export class DustMotes extends Container {
     private time = 0;

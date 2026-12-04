@@ -65,6 +65,8 @@ function filtered<T extends Shape>(shape: T, group: number, mask: number): T {
     return shape;
 }
 
+//---------------------------------------------------------------------------
+
 export function simulateThrow(
     requests: readonly ThrowRequest[],
     geometry: D12Geometry,

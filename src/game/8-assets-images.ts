@@ -68,6 +68,8 @@ const IMAGES = {
 
 export type ImageKey = keyof typeof IMAGES;
 
+//---------------------------------------------------------------------------
+
 const SHEETS = {
     acolyteIdle: { url: acolyteIdle, data: acolyteIdleData },
     acolyteAttack: { url: acolyteAttack, data: acolyteAttackData },
@@ -112,6 +114,8 @@ export const ACTION_ICON: Record<ActionKind, IconName> = {
     judgment: 'judgment',
 };
 
+//---------------------------------------------------------------------------
+
 const textures = new Map<ImageKey, Texture>();
 const animations = new Map<SheetKey, Animation>();
 
@@ -120,7 +124,11 @@ export async function loadArt(onProgress: (done: number) => void): Promise<void>
     const sheetKeys = Object.keys(SHEETS) as SheetKey[];
     const urls = [...keys.map((key) => IMAGES[key]), ...sheetKeys.map((key) => SHEETS[key].url)];
     const loaded = await Assets.load<Texture>(urls, onProgress);
-    for (const key of keys) textures.set(key, loaded[IMAGES[key]]!);
+
+    for (const key of keys) {
+        textures.set(key, loaded[IMAGES[key]]!);
+    }
+
     for (const key of sheetKeys) {
         const { url, data } = SHEETS[key];
         const sheet = new Spritesheet(loaded[url]!, data as unknown as SpritesheetData);
@@ -129,6 +137,8 @@ export async function loadArt(onProgress: (done: number) => void): Promise<void>
         animations.set(key, { frames: sheet.animations[name]!, fps: data.meta.frameRate });
     }
 }
+
+//---------------------------------------------------------------------------
 
 export function texture(key: ImageKey): Texture {
     const found = textures.get(key);

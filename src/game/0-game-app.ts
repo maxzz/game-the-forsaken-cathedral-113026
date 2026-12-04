@@ -1,8 +1,8 @@
 import { gsap } from "gsap";
 import { Application, Container, Graphics, Text } from "pixi.js";
 import { TextureLoader } from "three";
-import { DiceLayer } from "../dice/0-dice-layer";
-import { DiceWorld } from "../dice/dice-world";
+import { DiceLayer } from "../dice/1-container-dice-layer";
+import { DiceWorld } from "../dice/0-world-dice-world";
 import { type AppState, type Command } from "../modules/types";
 import { CombatScene } from "../scenes/combat-scene";
 import { EndingScene } from "../scenes/ending-scene";

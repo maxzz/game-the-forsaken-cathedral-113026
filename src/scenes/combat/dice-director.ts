@@ -1,8 +1,8 @@
 import { gsap } from "gsap";
 import { type Container } from "pixi.js";
-import { type DieHome, type DieSpec, type DiceWorld } from "../../dice/dice-world";
-import { ACOLYTE_DICE_TRIM } from "../../entities/acolyte";
-import { WARDEN_DICE_TRIM } from "../../entities/warden";
+import { type DieHome, type DieSpec, type DiceWorld } from "../../dice/0-world-dice-world";
+import { ACOLYTE_DICE_TRIM } from "../../entities/2-fighter-acolyte";
+import { WARDEN_DICE_TRIM } from "../../entities/2-fighter-warden";
 import { audio } from "../../game/8-assets-audio";
 import { wait } from "../../game/motion";
 import { COLORS, SHADOW, displayStyle, label } from "../../game/theme";

@@ -7,7 +7,9 @@ import "./style.css";
 import { GameApp } from "./game/0-game-app";
 
 const root = document.querySelector('#app');
-if (!(root instanceof HTMLElement)) throw new Error('Missing #app');
+if (!(root instanceof HTMLElement)) {
+    throw new Error('Missing #app');
+}
 
 GameApp.boot(root).catch((error: unknown) => {
     root.className = 'boot-error';

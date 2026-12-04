@@ -32,6 +32,8 @@ export interface FighterArt {
 const SHADOW_ALPHA = 0.5;
 const CONTACT_ALPHA = 0.85;
 
+//---------------------------------------------------------------------------
+
 /** Shared body of the heroes and the warden: idle loop, attack, recoil, fall. */
 export abstract class Fighter extends Container {
     readonly figureHeight: number;

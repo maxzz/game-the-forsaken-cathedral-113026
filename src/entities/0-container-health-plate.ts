@@ -22,6 +22,8 @@ const BAR_Y = 38;
 const BAR_HEIGHT = 18;
 const GUARD_ICON = 26;
 
+//---------------------------------------------------------------------------
+
 /**
  * Name, health and guard above a fighter's head. The warden's aimed blows hang under the
  * plate and show on the bar as the health they would take, so the plate never reaches past its slot.

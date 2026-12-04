@@ -1,8 +1,10 @@
 import { animation } from "../game/8-assets-images";
-import { Fighter } from "./fighter";
+import { Fighter } from "./0-container-fighter";
 
 /** Rim colour of the warden's obsidian dice. */
 export const WARDEN_DICE_TRIM = 0xaeb4cc;
+
+//---------------------------------------------------------------------------
 
 /** The opponent: the armoured warden of the nave with the stone halo and halberd. */
 export class Warden extends Fighter {

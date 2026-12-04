@@ -15,6 +15,8 @@ export interface CardState {
 
 const FRAME_ASPECT = 512 / 798;
 
+//---------------------------------------------------------------------------
+
 /** One action as a card: painted art in the cathedral frame, its die tier and effect. */
 export class ActionCard extends Container {
     readonly cardWidth: number;

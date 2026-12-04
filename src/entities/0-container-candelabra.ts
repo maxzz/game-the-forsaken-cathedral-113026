@@ -1,6 +1,8 @@
 import { Container, Sprite } from "pixi.js";
 import { glowTexture } from "../ui/soft-textures";
 
+//---------------------------------------------------------------------------
+
 /**
  * Light for the candelabra painted into the near layer: a warm halo and three flames that
  * flicker independently. Positions are the flame tips in the parent's space.

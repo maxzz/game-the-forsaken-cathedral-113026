@@ -1,6 +1,6 @@
 import { ColorMatrixFilter } from "pixi.js";
 import { animation } from "../game/8-assets-images";
-import { Fighter } from "./fighter";
+import { Fighter } from "./0-container-fighter";
 
 /**
  * Duplicate acolytes are told apart by palette (handoff, section 9). The first keeps the painted
@@ -15,6 +15,8 @@ const PALETTES: readonly { hue: number; saturation: number; }[] = [
 
 /** Rim colours for each acolyte's dice, matched to the cloak palette. */
 export const ACOLYTE_DICE_TRIM: readonly number[] = [0xd6a84a, 0xc9774a, 0x9cc3c9, 0xc49ae0];
+
+//---------------------------------------------------------------------------
 
 /** A player character: the knight in the grey-and-green cloak. */
 export class Acolyte extends Fighter {

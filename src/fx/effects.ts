@@ -15,6 +15,8 @@ function particle(layer: Container, x: number, y: number, size: number, tint: nu
     return sprite;
 }
 
+//---------------------------------------------------------------------------
+
 /** A burst of sparks where a blade meets armour. */
 export function sparks(layer: Container, x: number, y: number, tint: number = COLORS.goldBright, count = 22, power = 1): void {
     const flash = particle(layer, x, y, 220 * power, tint);
@@ -36,6 +38,8 @@ export function sparks(layer: Container, x: number, y: number, tint: number = CO
         });
     }
 }
+
+//---------------------------------------------------------------------------
 
 /** The bright crescent left by a sword or halberd swing. */
 export function slashArc(layer: Container, x: number, y: number, facing: 1 | -1, tint = 0xe8eeff, scale = 1): void {
@@ -134,6 +138,8 @@ export function healMotes(layer: Container, x: number, footY: number, height: nu
             .to(mote, { y: mote.y - height * (0.6 + Math.random() * 0.5), x: mote.x + (Math.random() - 0.5) * 40, alpha: 0, duration: 1.1, ease: 'sine.out' }, 0);
     }
 }
+
+//---------------------------------------------------------------------------
 
 /** Guard and Brace: a ward of light rings the fighter. */
 export function wardFlash(layer: Container, x: number, y: number, radius: number): void {

@@ -3,7 +3,7 @@ import { Container, Sprite, TilingSprite } from "pixi.js";
 import { texture } from "../game/8-assets-images";
 import { reducedMotion } from "../game/motion";
 import { fogTexture } from "../ui/soft-textures";
-import { Candelabra } from "./candelabra";
+import { Candelabra } from "./0-container-candelabra";
 import { MoonBeam } from "./moon-beam";
 
 const FAR_HEIGHT = 940;
@@ -20,6 +20,8 @@ interface Layer {
     readonly baseX: number;
     readonly travel: number;
 }
+
+//---------------------------------------------------------------------------
 
 /**
  * The nave as three parallax layers (the handoff's baseline): far hall with the rose window,

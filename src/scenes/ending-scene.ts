@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
 import { ColorMatrixFilter, Container, Graphics, Sprite } from "pixi.js";
-import { DustMotes } from "../entities/dust-motes";
+import { DustMotes } from "../entities/0-container-dust-motes";
 import { icon, texture } from "../game/8-assets-images";
 import { dispose, reducedMotion } from "../game/motion";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../game/theme";

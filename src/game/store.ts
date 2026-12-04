@@ -4,6 +4,8 @@ import { type AppState, type Command } from "../modules/types";
 
 export type StoreListener = (next: AppState, previous: AppState, command: Command) => void;
 
+//---------------------------------------------------------------------------
+
 /**
  * The only holder of game state. Views send commands and react to changes;
  * they never edit state themselves, so the rules in `modules/` stay the authority.
