@@ -41,6 +41,8 @@ interface Socket {
     readonly hit: Container;
 }
 
+//---------------------------------------------------------------------------
+
 /** One acolyte's planning: dice on the left, action cards in the middle, the queue and lock on the right. */
 export class PlanPanel extends Container implements DockPanel {
     readonly playerId: number;

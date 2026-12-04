@@ -10,6 +10,8 @@ import { Panel } from "../ui/panel";
 import { vignetteTexture } from "../ui/soft-textures";
 import { type Scene, type SceneContext } from "./scene";
 
+//---------------------------------------------------------------------------
+
 /** The dedicated campaign ending (handoff, section 8), reached when every acolyte has fallen. */
 export class EndingScene implements Scene {
     readonly view = new Container();

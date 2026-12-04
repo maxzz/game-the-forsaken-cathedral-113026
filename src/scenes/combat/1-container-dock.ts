@@ -11,6 +11,8 @@ export interface DockPanel extends Container {
     hotkey(key: string): void;
 }
 
+//---------------------------------------------------------------------------
+
 /** The bottom bar. It holds one panel at a time and slides between them. */
 export class Dock extends Container {
     private current: DockPanel | null = null;

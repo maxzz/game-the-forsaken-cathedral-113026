@@ -29,6 +29,8 @@ const RULES_TEXT = [
     'Defeat was left open in the design. Here, a fallen party ends the campaign.',
 ];
 
+//---------------------------------------------------------------------------
+
 /** Registration: one to four names, the first is the host, the roster locks at the start. */
 export class RosterScene implements Scene {
     readonly view = new Container();

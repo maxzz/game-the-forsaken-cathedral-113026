@@ -27,6 +27,8 @@ export interface Scene {
 
 export type SceneKey = 'roster' | 'combat' | 'ending';
 
+//---------------------------------------------------------------------------
+
 export function sceneKeyOf(state: AppState): SceneKey {
     if (state.screen === 'roster') return 'roster';
     return state.game.phase === 'ending' ? 'ending' : 'combat';

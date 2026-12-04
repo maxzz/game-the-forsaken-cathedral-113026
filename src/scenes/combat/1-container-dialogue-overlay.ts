@@ -16,6 +16,8 @@ export interface DialogueHandlers {
     skip(): void;
 }
 
+//---------------------------------------------------------------------------
+
 /** Narration over the nave, advanced by hand; the host may skip it (handoff, section 8). */
 export class DialogueOverlay extends Container {
     private readonly line: Text;

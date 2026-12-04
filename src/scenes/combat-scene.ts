@@ -19,7 +19,7 @@ import { Toast } from "../ui/toast";
 import { CombatLog } from "./combat/1-container-combat-log";
 import { ConfirmPanel } from "./combat/1-container-confirm-panel";
 import { DialogueOverlay, type DialogueHandlers } from "./combat/1-container-dialogue-overlay";
-import { DiceDirector } from "./combat/dice-director";
+import { DiceDirector } from "./combat/0-dice-director";
 import { Dock } from "./combat/1-container-dock";
 import { IntentPanel } from "./combat/1-container-intent-panel";
 import { ACOLYTE_HEIGHT, GROUND_Y, WARDEN_HEIGHT, WARDEN_X, acolytePlateWidth, acolyteX } from "./combat/layout";
@@ -33,6 +33,8 @@ import { type Scene, type SceneContext } from "./scene";
 /** Distance from the target at which each side stops its run; the attack's own lunge closes the rest. */
 const ACOLYTE_REACH = 250;
 const WARDEN_REACH = 300;
+
+//---------------------------------------------------------------------------
 
 /** The encounter: the nave, the fighters, the HUD, the dice and the presentation of every blow. */
 export class CombatScene implements Scene {

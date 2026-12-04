@@ -14,6 +14,8 @@ import { PlanPanel } from "./1-container-plan-panel";
 /** Where a fighter's small dice line up, supplied by the scene that owns the plates. */
 export type PlateSlot = (playerId: number, index: number, count: number) => { x: number; y: number; size: number; };
 
+//---------------------------------------------------------------------------
+
 /**
  * Decides where every 3D die belongs for a given game state and moves it there.
  * The rules never see dice as objects; this maps their ids and faces onto the tray and the HUD.

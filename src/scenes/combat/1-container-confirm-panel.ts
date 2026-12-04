@@ -15,6 +15,8 @@ export interface ConfirmHandlers {
     confirm(): void;
 }
 
+//---------------------------------------------------------------------------
+
 /** The host sets who acts first this round, with a preview of every blow in order. */
 export class ConfirmPanel extends Container implements DockPanel {
     private readonly rows = new Container();

@@ -21,6 +21,8 @@ interface Row {
     readonly socket: Graphics;
 }
 
+//---------------------------------------------------------------------------
+
 /** The warden's preparation, shown in the open before anyone locks. */
 export class IntentPanel extends Container {
     private plan: OpponentPlan | null = null;

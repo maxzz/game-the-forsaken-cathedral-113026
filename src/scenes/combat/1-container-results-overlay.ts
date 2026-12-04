@@ -8,6 +8,8 @@ import { Button } from "../../ui/button";
 import { Panel } from "../../ui/panel";
 import { glowTexture } from "../../ui/soft-textures";
 
+//---------------------------------------------------------------------------
+
 /** The victory overlay after the closing dialogue. */
 export class ResultsOverlay extends Container {
     private content: Container | null = null;

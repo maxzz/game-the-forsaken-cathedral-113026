@@ -6,6 +6,8 @@ import { type Game } from "../../modules/9-types";
 import { IconButton } from "../../ui/icon-button";
 import { fadeTexture } from "../../ui/soft-textures";
 
+//---------------------------------------------------------------------------
+
 /** Round, host and what the phase asks for, with the sound and chronicle toggles. */
 export class TopBar extends Container {
     private readonly round: Text;

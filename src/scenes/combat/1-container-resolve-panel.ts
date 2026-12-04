@@ -15,6 +15,8 @@ const CHIP_WIDTH = 344;
 const CHIP_HEIGHT = 40;
 const COLUMNS = 4;
 
+//---------------------------------------------------------------------------
+
 /** Every step of the round as a chip; the current one is lit, finished ones fade. */
 export class ResolvePanel extends Container implements DockPanel {
     private readonly chips = new Container();
