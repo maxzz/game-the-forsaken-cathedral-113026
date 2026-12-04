@@ -28,7 +28,7 @@ import { ResolvePanel } from "./combat/1-container-resolve-panel";
 import { ResultsOverlay } from "./combat/1-container-results-overlay";
 import { RollPanel } from "./combat/1-container-roll-panel";
 import { TopBar } from "./combat/1-container-top-bar";
-import { type Scene, type SceneContext } from "./scene";
+import { type Scene, type SceneContext } from "./9-scene";
 
 /** Distance from the target at which each side stops its run; the attack's own lunge closes the rest. */
 const ACOLYTE_REACH = 250;

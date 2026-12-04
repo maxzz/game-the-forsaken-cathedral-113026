@@ -8,7 +8,7 @@ import { type AppState } from "../modules/9-types";
 import { Button } from "../ui/button";
 import { Panel } from "../ui/panel";
 import { vignetteTexture } from "../ui/soft-textures";
-import { type Scene, type SceneContext } from "./scene";
+import { type Scene, type SceneContext } from "./9-scene";
 
 //---------------------------------------------------------------------------
 

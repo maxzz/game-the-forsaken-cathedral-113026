@@ -10,7 +10,7 @@ import { IconButton } from "../ui/icon-button";
 import { Panel } from "../ui/panel";
 import { TextField } from "../ui/text-field";
 import { fogTexture, vignetteTexture } from "../ui/soft-textures";
-import { type Scene, type SceneContext } from "./scene";
+import { type Scene, type SceneContext } from "./9-scene";
 
 const ROSTER = { x: 236, y: 352, width: 720, height: 560 };
 const RULES = { x: 986, y: 352, width: 700, height: 560 };
