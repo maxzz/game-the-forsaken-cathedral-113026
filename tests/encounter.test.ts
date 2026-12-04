@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { apply, initialState } from "../src/modules/app";
-import { BRACE_BLOCK, JUDGMENT_DAMAGE, RECKLESS_BONUS, RECKLESS_SELF } from "../src/modules/config";
+import { BRACE_BLOCK, JUDGMENT_DAMAGE, RECKLESS_BONUS, RECKLESS_SELF } from "../src/modules/8-config";
 import { resolveNext } from "../src/modules/encounter";
-import { type Rng } from "../src/modules/rng";
-import { type AppState, type Game } from "../src/modules/types";
+import { type Rng } from "../src/modules/u-rng";
+import { type AppState, type Game } from "../src/modules/9-types";
 
 const PLAYER_SAFE = 18;
 

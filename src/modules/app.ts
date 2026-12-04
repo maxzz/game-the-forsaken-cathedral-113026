@@ -12,9 +12,9 @@ import {
     skipDialogue,
     spendDie,
 } from "./encounter";
-import { defaultRng, type Rng } from "./rng";
+import { defaultRng, type Rng } from "./u-rng";
 import { moveName, normalizeRoster } from "./session";
-import { type AppState, type Command, type Game } from "./types";
+import { type AppState, type Command, type Game } from "./9-types";
 
 export function initialState(): AppState {
     return { screen: 'roster', names: ['Acolyte'] };
@@ -63,6 +63,8 @@ function play(state: AppState, change: (game: Game) => Game): AppState {
     return { screen: 'play', game: change(state.game) };
 }
 
+//---------------------------------------------------------------------------
+
 function addPlayer(state: AppState, names: readonly string[]): AppState {
     if (state.screen !== 'roster') return state;
     const roster = normalizeRoster(names);
@@ -76,6 +78,8 @@ function removePlayer(state: AppState, names: readonly string[], index: number):
     if (remaining.length < 1) return state;
     return { screen: 'roster', names: normalizeRoster(remaining) };
 }
+
+//---------------------------------------------------------------------------
 
 function moveRoster(state: AppState, names: readonly string[], index: number, dir: -1 | 1): AppState {
     if (state.screen !== 'roster') return state;

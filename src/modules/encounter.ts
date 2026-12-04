@@ -8,14 +8,16 @@ import {
     WARDEN_ID,
     actionById,
     wardenMaxHp,
-} from "./config";
+} from "./8-config";
 import { applyStep, buildSteps, judge, partyAndWardenDown } from "./combat";
 import { rollFaces } from "./dice";
 import { createOpponentPlan, describePlan } from "./opponent";
-import { type Rng } from "./rng";
+import { type Rng } from "./u-rng";
 import { createPlayers } from "./session";
 import { activePlayer, hostOf, playerById, pushLog, updatePlayer } from "./state";
-import { type Die, type DialogueKind, type Game, type Phase, type Result } from "./types";
+import { type Die, type DialogueKind, type Game, type Phase, type Result } from "./9-types";
+
+//---------------------------------------------------------------------------
 
 export function beginGame(names: readonly string[]): Game {
     const players = createPlayers(names, PLAYER_HP);
@@ -59,6 +61,8 @@ export function skipDialogue(game: Game): Game {
     if (game.phase !== 'dialogue') return game;
     return finishDialogue(pushLog(game, `${hostOf(game).name} skips the dialogue.`));
 }
+
+//---------------------------------------------------------------------------
 
 export function rollDice(game: Game, rng: Rng): Game {
     if (game.phase !== 'roll') return game;

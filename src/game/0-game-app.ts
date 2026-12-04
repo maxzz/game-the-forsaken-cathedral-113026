@@ -1,18 +1,18 @@
 import { gsap } from "gsap";
 import { Application, Container, Graphics, Text } from "pixi.js";
 import { TextureLoader } from "three";
-import { DiceLayer } from "../dice/0-dice-layer";
-import { DiceWorld } from "../dice/DiceWorld";
-import { type AppState, type Command } from "../modules/types";
-import { CombatScene } from "../scenes/CombatScene";
-import { EndingScene } from "../scenes/EndingScene";
-import { RosterScene } from "../scenes/RosterScene";
-import { sceneKeyOf, type Scene, type SceneContext, type SceneKey } from "../scenes/Scene";
+import { DiceLayer } from "../dice/1-container-dice-layer";
+import { DiceWorld } from "../dice/0-world-dice-world";
+import { type AppState, type Command } from "../modules/9-types";
+import { CombatScene } from "../scenes/2-scene-combat";
+import { EndingScene } from "../scenes/3-scene-ending";
+import { RosterScene } from "../scenes/1-scene-roster";
+import { sceneKeyOf, type Scene, type SceneContext, type SceneKey } from "../scenes/9-scene";
 import { TRAY_URL, imageOf, loadArt } from "./8-assets-images";
 import { audio } from "./8-assets-audio";
-import { Store } from "./Store";
+import { Store } from "./store";
 import { COLORS, FONTS, displayStyle, label, setTextResolution, uiStyle } from "./theme";
-import { DESIGN_HEIGHT, DESIGN_WIDTH, Viewport } from "./Viewport";
+import { DESIGN_HEIGHT, DESIGN_WIDTH, Viewport } from "./viewport";
 
 const FONT_FACES = ['500 32px Cinzel', '700 32px Cinzel', '400 20px Outfit', '500 20px Outfit', '600 20px Outfit'];
 

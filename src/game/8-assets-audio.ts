@@ -45,6 +45,8 @@ export interface PlayOptions {
 
 const MUTE_KEY = 'forsaken-cathedral:muted';
 
+//---------------------------------------------------------------------------
+
 class AudioEngine {
     private context: AudioContext | null = null;
     private master: GainNode | null = null;

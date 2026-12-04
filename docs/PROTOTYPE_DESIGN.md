@@ -93,8 +93,8 @@ src/
 
 ### Presentation
 
-- `game/Store.ts` holds the only copy of the state. While an animation plays, the scene holds the store, and commands wait until it ends, so a click can never get ahead of what the screen shows.
-- `game/Viewport.ts` lays the game out in a fixed 1920×1080 design space, letterboxed and centred in any window. Text is re-rendered at the real pixel density after every resize so it stays sharp.
+- `game/store.ts` holds the only copy of the state. While an animation plays, the scene holds the store, and commands wait until it ends, so a click can never get ahead of what the screen shows.
+- `game/viewport.ts` lays the game out in a fixed 1920×1080 design space, letterboxed and centred in any window. Text is re-rendered at the real pixel density after every resize so it stays sharp.
 - `scenes/` has one class per screen. `GameApp` picks the scene from the state and fades between them.
 - `scenes/combat/` splits the combat screen into parts: `TopBar`, `CombatLog` (the chronicle), `IntentPanel` (the warden’s preparation), `Dock` with `RollPanel`, `PlanPanel`, `ConfirmPanel` and `ResolvePanel`, `DialogueOverlay`, `ResultsOverlay`, and `DiceDirector`, which decides where every die belongs.
 - `entities/` has one file per character or prop: `Acolyte`, `Warden` (both built on `Fighter`, which plays the idle and attack sheets), `NaveBackdrop` (the three parallax layers), `MoonBeam`, `Candelabra`, `DustMotes`, `HealthPlate`, and `ActionCard`.
@@ -106,11 +106,11 @@ Each die is a dodecahedron of inset stone faces framed by rounded metal edges, n
 
 The rules choose every value first; the throw only shows it. When the round is rolled:
 
-1. `throwSimulation.ts` runs the whole throw ahead of time in cannon-es: the dice are flung from both sides of the tray, bounce off the walls and each other, and come to rest. The run is redone if a die ends up resting on top of another.
+1. `throw-simulation.ts` runs the whole throw ahead of time in cannon-es: the dice are flung from both sides of the tray, bounce off the walls and each other, and come to rest. The run is redone if a die ends up resting on top of another.
 2. The face that ended on top is found, and the symmetry of the dodecahedron that carries the rolled value onto that face is applied to every recorded frame. The motion is the same; the numbers are relabelled, so the die lands showing the value the rules chose without any visible correction.
-3. `DiceWorld.ts` plays the recording in three.js, with a clack for every recorded impact. Each group of dice is labelled with its owner, then the dice fly to their places: the acolytes’ dice to the planning panel and their health plates, the warden’s to its preparation panel. They rest there showing their value.
+3. `dice-world.ts` plays the recording in three.js, with a clack for every recorded impact. Each group of dice is labelled with its owner, then the dice fly to their places: the acolytes’ dice to the planning panel and their health plates, the warden’s to its preparation panel. They rest there showing their value.
 
-Because every face is numbered, all visible faces read correctly in flight and at rest. `DiceLayer.ts` renders the three.js scene into a canvas that the Pixi stage shows as a texture, so dice and Pixi panels share one layout.
+Because every face is numbered, all visible faces read correctly in flight and at rest. `0-dice-layer.ts` renders the three.js scene into a canvas that the Pixi stage shows as a texture, so dice and Pixi panels share one layout.
 
 ### Checks
 
