@@ -6,9 +6,9 @@ import { buildSteps, describeStep } from "../../modules/combat";
 import { actionById } from "../../modules/config";
 import { hostOf, playerById } from "../../modules/state";
 import { type Game } from "../../modules/types";
-import { Button } from "../../ui/Button";
-import { IconButton } from "../../ui/IconButton";
-import { type DockPanel } from "./Dock";
+import { Button } from "../../ui/button";
+import { IconButton } from "../../ui/icon-button";
+import { type DockPanel } from "./dock";
 
 export interface ConfirmHandlers {
     moveTurn(index: number, dir: -1 | 1): void;

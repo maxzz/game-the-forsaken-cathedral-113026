@@ -4,7 +4,7 @@ import { ACTION_ICON, cardArt, icon, texture } from "../game/8-assets-images";
 import { audio } from "../game/8-assets-audio";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../game/theme";
 import { type ActionDef } from "../modules/types";
-import { SOFT_RECT_BORDER, fadeTexture, softRectTexture } from "../ui/softTextures";
+import { SOFT_RECT_BORDER, fadeTexture, softRectTexture } from "../ui/soft-textures";
 
 export interface CardState {
     readonly selected: boolean;

@@ -1,5 +1,5 @@
 import { animation } from "../game/8-assets-images";
-import { Fighter } from "./Fighter";
+import { Fighter } from "./fighter";
 
 /** Rim colour of the warden's obsidian dice. */
 export const WARDEN_DICE_TRIM = 0xaeb4cc;

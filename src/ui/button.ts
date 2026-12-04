@@ -3,7 +3,7 @@ import { Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, 
 import { imageOf, texture } from "../game/8-assets-images";
 import { audio } from "../game/8-assets-audio";
 import { COLORS, SHADOW, displayStyle, label } from "../game/theme";
-import { SOFT_RECT_BORDER, hollowTexture, softRectTexture, type Hollow } from "./softTextures";
+import { SOFT_RECT_BORDER, hollowTexture, softRectTexture, type Hollow } from "./soft-textures";
 
 export type ButtonVariant = 'primary' | 'secondary';
 

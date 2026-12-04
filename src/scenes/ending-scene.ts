@@ -1,14 +1,14 @@
 import { gsap } from "gsap";
 import { ColorMatrixFilter, Container, Graphics, Sprite } from "pixi.js";
-import { DustMotes } from "../entities/DustMotes";
+import { DustMotes } from "../entities/dust-motes";
 import { icon, texture } from "../game/8-assets-images";
 import { dispose, reducedMotion } from "../game/motion";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../game/theme";
 import { type AppState } from "../modules/types";
-import { Button } from "../ui/Button";
-import { Panel } from "../ui/Panel";
-import { vignetteTexture } from "../ui/softTextures";
-import { type Scene, type SceneContext } from "./Scene";
+import { Button } from "../ui/button";
+import { Panel } from "../ui/panel";
+import { vignetteTexture } from "../ui/soft-textures";
+import { type Scene, type SceneContext } from "./scene";
 
 /** The dedicated campaign ending (handoff, section 8), reached when every acolyte has fallen. */
 export class EndingScene implements Scene {

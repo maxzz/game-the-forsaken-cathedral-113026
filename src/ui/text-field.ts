@@ -1,4 +1,4 @@
-import { type Viewport } from "../game/Viewport";
+import { type Viewport } from "../game/viewport";
 
 export interface TextFieldOptions {
     readonly value: string;

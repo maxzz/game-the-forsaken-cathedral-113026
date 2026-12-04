@@ -1,6 +1,6 @@
 import { BufferGeometry, Color, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, Vector3 } from "three";
-import { type D12Geometry } from "./d12Geometry";
-import { ATLAS_COLUMNS, ATLAS_ROWS, type DieStyle, type FaceAtlas } from "./faceAtlas";
+import { type D12Geometry } from "./d12-geometry";
+import { ATLAS_COLUMNS, ATLAS_ROWS, type DieStyle, type FaceAtlas } from "./face-atlas";
 
 export interface DieLook {
     readonly style: DieStyle;

@@ -1,5 +1,5 @@
 import { CanvasTexture, NoColorSpace, SRGBColorSpace, type Texture } from "three";
-import { type D12Geometry } from "./d12Geometry";
+import { type D12Geometry } from "./d12-geometry";
 
 export type DieStyle = 'acolyte' | 'warden';
 

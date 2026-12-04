@@ -1,6 +1,6 @@
 import { Body, ContactMaterial, ConvexPolyhedron, GSSolver, Material, Plane, Sphere, Vec3, World, type Shape } from "cannon-es";
 import { Quaternion, Vector3 } from "three";
-import { faceByValue, facingFace, symmetryCarrying, type D12Geometry } from "./d12Geometry";
+import { faceByValue, facingFace, symmetryCarrying, type D12Geometry } from "./d12-geometry";
 
 export type ThrowSide = 'left' | 'right';
 

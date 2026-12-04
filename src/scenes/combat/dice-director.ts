@@ -1,15 +1,15 @@
 import { gsap } from "gsap";
 import { type Container } from "pixi.js";
-import { type DieHome, type DieSpec, type DiceWorld } from "../../dice/DiceWorld";
-import { ACOLYTE_DICE_TRIM } from "../../entities/Acolyte";
-import { WARDEN_DICE_TRIM } from "../../entities/Warden";
+import { type DieHome, type DieSpec, type DiceWorld } from "../../dice/dice-world";
+import { ACOLYTE_DICE_TRIM } from "../../entities/acolyte";
+import { WARDEN_DICE_TRIM } from "../../entities/warden";
 import { audio } from "../../game/8-assets-audio";
 import { wait } from "../../game/motion";
 import { COLORS, SHADOW, displayStyle, label } from "../../game/theme";
 import { actionById } from "../../modules/config";
 import { type Game } from "../../modules/types";
-import { IntentPanel } from "./IntentPanel";
-import { PlanPanel } from "./PlanPanel";
+import { IntentPanel } from "./intent-panel";
+import { PlanPanel } from "./plan-panel";
 
 /** Where a fighter's small dice line up, supplied by the scene that owns the plates. */
 export type PlateSlot = (playerId: number, index: number, count: number) => { x: number; y: number; size: number; };

@@ -3,8 +3,8 @@ import { disposeChildren } from "../../game/motion";
 import { COLORS, displayStyle, label, uiStyle } from "../../game/theme";
 import { describeStep } from "../../modules/combat";
 import { type Game } from "../../modules/types";
-import { Button } from "../../ui/Button";
-import { type DockPanel } from "./Dock";
+import { Button } from "../../ui/button";
+import { type DockPanel } from "./dock";
 
 export interface ResolveHandlers {
     next(): void;

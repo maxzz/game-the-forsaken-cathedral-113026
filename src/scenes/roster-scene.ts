@@ -1,16 +1,16 @@
 import { gsap } from "gsap";
 import { Container, Graphics, Sprite, TilingSprite } from "pixi.js";
-import { DustMotes } from "../entities/DustMotes";
+import { DustMotes } from "../entities/dust-motes";
 import { icon, texture } from "../game/8-assets-images";
 import { dispose, disposeChildren, reducedMotion } from "../game/motion";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../game/theme";
 import { type AppState, type Command } from "../modules/types";
-import { Button } from "../ui/Button";
-import { IconButton } from "../ui/IconButton";
-import { Panel } from "../ui/Panel";
-import { TextField } from "../ui/TextField";
-import { fogTexture, vignetteTexture } from "../ui/softTextures";
-import { type Scene, type SceneContext } from "./Scene";
+import { Button } from "../ui/button";
+import { IconButton } from "../ui/icon-button";
+import { Panel } from "../ui/panel";
+import { TextField } from "../ui/text-field";
+import { fogTexture, vignetteTexture } from "../ui/soft-textures";
+import { type Scene, type SceneContext } from "./scene";
 
 const ROSTER = { x: 236, y: 352, width: 720, height: 560 };
 const RULES = { x: 986, y: 352, width: 700, height: 560 };

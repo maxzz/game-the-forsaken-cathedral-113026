@@ -4,9 +4,9 @@ import { icon } from "../../game/8-assets-images";
 import { dispose } from "../../game/motion";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
 import { type Game } from "../../modules/types";
-import { Button } from "../../ui/Button";
-import { Panel } from "../../ui/Panel";
-import { glowTexture } from "../../ui/softTextures";
+import { Button } from "../../ui/button";
+import { Panel } from "../../ui/panel";
+import { glowTexture } from "../../ui/soft-textures";
 
 /** The victory overlay after the closing dialogue. */
 export class ResultsOverlay extends Container {

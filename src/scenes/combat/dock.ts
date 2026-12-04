@@ -2,7 +2,7 @@ import { gsap } from "gsap";
 import { Container } from "pixi.js";
 import { dispose } from "../../game/motion";
 import { type Game } from "../../modules/types";
-import { Panel } from "../../ui/Panel";
+import { Panel } from "../../ui/panel";
 import { DOCK_TOP } from "./layout";
 
 export interface DockPanel extends Container {
