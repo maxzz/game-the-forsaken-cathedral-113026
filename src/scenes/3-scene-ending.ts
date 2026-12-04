@@ -5,9 +5,9 @@ import { icon, texture } from "../game/8-assets-images";
 import { dispose, reducedMotion } from "../game/motion";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../game/theme";
 import { type AppState } from "../modules/9-types";
-import { Button } from "../ui/button";
-import { Panel } from "../ui/panel";
-import { vignetteTexture } from "../ui/soft-textures";
+import { Button } from "../ui/3-button";
+import { Panel } from "../ui/1-panel";
+import { vignetteTexture } from "../ui/7-soft-textures";
 import { type Scene, type SceneContext } from "./9-scene";
 
 //---------------------------------------------------------------------------

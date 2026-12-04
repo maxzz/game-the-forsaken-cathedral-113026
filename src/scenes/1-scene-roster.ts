@@ -5,11 +5,11 @@ import { icon, texture } from "../game/8-assets-images";
 import { dispose, disposeChildren, reducedMotion } from "../game/motion";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../game/theme";
 import { type AppState, type Command } from "../modules/9-types";
-import { Button } from "../ui/button";
-import { IconButton } from "../ui/icon-button";
-import { Panel } from "../ui/panel";
-import { TextField } from "../ui/text-field";
-import { fogTexture, vignetteTexture } from "../ui/soft-textures";
+import { Button } from "../ui/3-button";
+import { IconButton } from "../ui/4-button-icon";
+import { Panel } from "../ui/1-panel";
+import { TextField } from "../ui/5-text-field";
+import { fogTexture, vignetteTexture } from "../ui/7-soft-textures";
 import { type Scene, type SceneContext } from "./9-scene";
 
 const ROSTER = { x: 236, y: 352, width: 720, height: 560 };

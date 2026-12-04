@@ -7,6 +7,8 @@ export interface TextFieldOptions {
     readonly onEnter?: () => void;
 }
 
+//---------------------------------------------------------------------------
+
 /**
  * A real `<input>` laid over the canvas. Canvas text entry cannot match the browser for
  * IME, selection, paste and screen readers, so names are typed into the DOM.

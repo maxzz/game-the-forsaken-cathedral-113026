@@ -3,8 +3,8 @@ import { audio } from "../../game/8-assets-audio";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
 import { PHASE_CAPTION } from "../../modules/8-config";
 import { type Game } from "../../modules/9-types";
-import { IconButton } from "../../ui/icon-button";
-import { fadeTexture } from "../../ui/soft-textures";
+import { IconButton } from "../../ui/4-button-icon";
+import { fadeTexture } from "../../ui/7-soft-textures";
 
 //---------------------------------------------------------------------------
 

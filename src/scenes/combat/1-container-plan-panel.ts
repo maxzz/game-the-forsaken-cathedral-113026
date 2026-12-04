@@ -7,8 +7,8 @@ import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
 import { PLAYER_ACTIONS, actionById } from "../../modules/8-config";
 import { playerById } from "../../modules/state";
 import { type Game, type Player } from "../../modules/9-types";
-import { Button } from "../../ui/button";
-import { IconButton } from "../../ui/icon-button";
+import { Button } from "../../ui/3-button";
+import { IconButton } from "../../ui/4-button-icon";
 import { type DockPanel } from "./1-container-dock";
 
 export interface PlanHandlers {

@@ -3,6 +3,8 @@ import { Container, Graphics } from "pixi.js";
 import { dispose } from "../game/motion";
 import { COLORS, uiStyle, label } from "../game/theme";
 
+//---------------------------------------------------------------------------
+
 /** A short notice for refused moves, such as a die below a card's tier. */
 export class Toast extends Container {
     private current: Container | null = null;

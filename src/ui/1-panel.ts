@@ -13,6 +13,8 @@ export interface PanelOptions {
 
 const BORDER = 132;
 
+//---------------------------------------------------------------------------
+
 /** Dark slate panel in the antique-gold frame, with an optional engraved title. */
 export class Panel extends Container {
     readonly frame: NineSliceSprite;

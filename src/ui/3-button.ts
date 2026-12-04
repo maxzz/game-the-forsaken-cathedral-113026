@@ -3,7 +3,7 @@ import { Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, 
 import { imageOf, texture } from "../game/8-assets-images";
 import { audio } from "../game/8-assets-audio";
 import { COLORS, SHADOW, displayStyle, label } from "../game/theme";
-import { SOFT_RECT_BORDER, hollowTexture, softRectTexture, type Hollow } from "./soft-textures";
+import { SOFT_RECT_BORDER, hollowTexture, softRectTexture, type Hollow } from "./7-soft-textures";
 
 export type ButtonVariant = 'primary' | 'secondary';
 
@@ -24,6 +24,8 @@ const PLATE_SLICE = { x: 74, y: 62 };
 const PLATE_HOLLOW: Hollow = { x: 8, y: 22, radius: 30 };
 /** The ornament is a strip of the plate's top edge; below its frame band is plate interior. */
 const ORNAMENT_HOLLOW: Hollow = { x: 0, y: 0, radius: 0 };
+
+//---------------------------------------------------------------------------
 
 export class Button extends Container {
     readonly variant: ButtonVariant;

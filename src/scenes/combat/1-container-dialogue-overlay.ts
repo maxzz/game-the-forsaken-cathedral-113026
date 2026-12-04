@@ -6,8 +6,8 @@ import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
 import { dialogueLines } from "../../modules/encounter";
 import { hostOf } from "../../modules/state";
 import { type Game } from "../../modules/9-types";
-import { Button } from "../../ui/button";
-import { fadeTexture } from "../../ui/soft-textures";
+import { Button } from "../../ui/3-button";
+import { fadeTexture } from "../../ui/7-soft-textures";
 
 const CHARS_PER_SECOND = 52;
 

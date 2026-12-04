@@ -1,5 +1,7 @@
 import { Texture } from "pixi.js";
 
+//---------------------------------------------------------------------------
+
 const cache = new Map<string, Texture>();
 
 function painted(key: string, width: number, height: number, paint: (ctx: CanvasRenderingContext2D) => void): Texture {
@@ -14,16 +16,14 @@ function painted(key: string, width: number, height: number, paint: (ctx: Canvas
     return texture;
 }
 
+//---------------------------------------------------------------------------
+
 /** Where the dark middle of a framed image may be cut away, in source pixels from its edges. */
 export interface Hollow {
     readonly x: number;
     readonly y: number;
     readonly radius: number;
 }
-
-/** Pixels darker than this are the plate's middle; up to `RIM_LUMA` they fade, as the frame's soft inner rim. */
-const HOLLOW_LUMA = 52;
-const RIM_LUMA = 96;
 
 /**
  * A copy of a framed image with its dark middle cut out, so a fill drawn beneath reaches the frame exactly.
@@ -88,6 +88,12 @@ export function hollowTexture(
         ctx.putImageData(pixels, 0, 0);
     });
 }
+
+/** Pixels darker than this are the plate's middle; up to `RIM_LUMA` they fade, as the frame's soft inner rim. */
+const HOLLOW_LUMA = 52;
+const RIM_LUMA = 96;
+
+//---------------------------------------------------------------------------
 
 /** White radial falloff, for light, glow and sparks. Tint it. */
 export function glowTexture(): Texture {

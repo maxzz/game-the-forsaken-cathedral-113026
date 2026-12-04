@@ -2,7 +2,7 @@ import { gsap } from "gsap";
 import { Container, Sprite, TilingSprite } from "pixi.js";
 import { texture } from "../game/8-assets-images";
 import { reducedMotion } from "../game/motion";
-import { fogTexture } from "../ui/soft-textures";
+import { fogTexture } from "../ui/7-soft-textures";
 import { Candelabra } from "./0-container-candelabra";
 import { MoonBeam } from "./moon-beam";
 

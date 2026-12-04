@@ -5,6 +5,8 @@ import { COLORS } from "../game/theme";
 
 export type Glyph = 'up' | 'down' | 'remove' | 'add' | 'sound' | 'muted' | 'scroll';
 
+//---------------------------------------------------------------------------
+
 /** A small round stone button with a gold ring, for reordering and toggles. */
 export class IconButton extends Container {
     private readonly ring = new Graphics();

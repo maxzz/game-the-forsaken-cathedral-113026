@@ -4,9 +4,9 @@ import { icon } from "../../game/8-assets-images";
 import { dispose } from "../../game/motion";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
 import { type Game } from "../../modules/9-types";
-import { Button } from "../../ui/button";
-import { Panel } from "../../ui/panel";
-import { glowTexture } from "../../ui/soft-textures";
+import { Button } from "../../ui/3-button";
+import { Panel } from "../../ui/1-panel";
+import { glowTexture } from "../../ui/7-soft-textures";
 
 //---------------------------------------------------------------------------
 

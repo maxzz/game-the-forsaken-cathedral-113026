@@ -9,6 +9,8 @@ export interface FloatOptions {
     readonly drift?: number;
 }
 
+//---------------------------------------------------------------------------
+
 /** A number or word that pops above a fighter and drifts up as it fades. */
 export function floatText(layer: Container, x: number, y: number, text: string, color: number, options: FloatOptions = {}): void {
     const size = options.size ?? 52;
