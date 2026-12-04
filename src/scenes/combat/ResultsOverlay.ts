@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
 import { Container, Graphics, Sprite } from "pixi.js";
-import { icon } from "../../game/assets";
+import { icon } from "../../game/8-assets-images";
 import { dispose } from "../../game/motion";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
 import { type Game } from "../../modules/types";

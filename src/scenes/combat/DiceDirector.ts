@@ -3,7 +3,7 @@ import { type Container } from "pixi.js";
 import { type DieHome, type DieSpec, type DiceWorld } from "../../dice/DiceWorld";
 import { ACOLYTE_DICE_TRIM } from "../../entities/Acolyte";
 import { WARDEN_DICE_TRIM } from "../../entities/Warden";
-import { audio } from "../../game/audio";
+import { audio } from "../../game/8-assets-audio";
 import { wait } from "../../game/motion";
 import { COLORS, SHADOW, displayStyle, label } from "../../game/theme";
 import { actionById } from "../../modules/config";

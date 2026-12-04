@@ -1,5 +1,5 @@
 import { ColorMatrixFilter } from "pixi.js";
-import { animation } from "../game/assets";
+import { animation } from "../game/8-assets-images";
 import { Fighter } from "./Fighter";
 
 /**

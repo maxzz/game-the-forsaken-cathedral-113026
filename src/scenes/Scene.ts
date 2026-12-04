@@ -1,5 +1,5 @@
 import { type Container } from "pixi.js";
-import { type DiceLayer } from "../dice/DiceLayer";
+import { type DiceLayer } from "../dice/0-dice-layer";
 import { type Store } from "../game/Store";
 import { type Viewport } from "../game/Viewport";
 import { type AppState, type Command } from "../modules/types";

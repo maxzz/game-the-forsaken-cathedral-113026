@@ -1,15 +1,15 @@
 import { gsap } from "gsap";
 import { Application, Container, Graphics, Text } from "pixi.js";
 import { TextureLoader } from "three";
-import { DiceLayer } from "../dice/DiceLayer";
+import { DiceLayer } from "../dice/0-dice-layer";
 import { DiceWorld } from "../dice/DiceWorld";
 import { type AppState, type Command } from "../modules/types";
 import { CombatScene } from "../scenes/CombatScene";
 import { EndingScene } from "../scenes/EndingScene";
 import { RosterScene } from "../scenes/RosterScene";
 import { sceneKeyOf, type Scene, type SceneContext, type SceneKey } from "../scenes/Scene";
-import { TRAY_URL, imageOf, loadArt } from "./assets";
-import { audio } from "./audio";
+import { TRAY_URL, imageOf, loadArt } from "./8-assets-images";
+import { audio } from "./8-assets-audio";
 import { Store } from "./Store";
 import { COLORS, FONTS, displayStyle, label, setTextResolution, uiStyle } from "./theme";
 import { DESIGN_HEIGHT, DESIGN_WIDTH, Viewport } from "./Viewport";

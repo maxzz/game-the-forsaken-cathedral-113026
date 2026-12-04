@@ -1,5 +1,5 @@
 import { Container, Sprite, type Text } from "pixi.js";
-import { audio } from "../../game/audio";
+import { audio } from "../../game/8-assets-audio";
 import { COLORS, SHADOW, displayStyle, label, uiStyle } from "../../game/theme";
 import { PHASE_CAPTION } from "../../modules/config";
 import { type Game } from "../../modules/types";

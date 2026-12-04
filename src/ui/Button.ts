@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import { Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, type Text, type Texture } from "pixi.js";
-import { imageOf, texture } from "../game/assets";
-import { audio } from "../game/audio";
+import { imageOf, texture } from "../game/8-assets-images";
+import { audio } from "../game/8-assets-audio";
 import { COLORS, SHADOW, displayStyle, label } from "../game/theme";
 import { SOFT_RECT_BORDER, hollowTexture, softRectTexture, type Hollow } from "./softTextures";
 

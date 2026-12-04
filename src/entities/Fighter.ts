@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
 import { AnimatedSprite, ColorMatrixFilter, Container, Sprite, type Filter } from "pixi.js";
-import { type Animation } from "../game/assets";
+import { type Animation } from "../game/8-assets-images";
 import { reducedMotion } from "../game/motion";
 import { glowTexture } from "../ui/softTextures";
 

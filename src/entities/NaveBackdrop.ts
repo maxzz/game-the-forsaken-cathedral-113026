@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
 import { Container, Sprite, TilingSprite } from "pixi.js";
-import { texture } from "../game/assets";
+import { texture } from "../game/8-assets-images";
 import { reducedMotion } from "../game/motion";
 import { fogTexture } from "../ui/softTextures";
 import { Candelabra } from "./Candelabra";

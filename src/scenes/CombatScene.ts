@@ -7,7 +7,7 @@ import { HealthPlate, type Threat } from "../entities/HealthPlate";
 import { NaveBackdrop } from "../entities/NaveBackdrop";
 import { Warden } from "../entities/Warden";
 import { flameBurst, healMotes, holyBeam, shake, slashArc, sparks, wardFlash } from "../fx/effects";
-import { audio } from "../game/audio";
+import { audio } from "../game/8-assets-audio";
 import { dispose, reducedMotion, tween, wait } from "../game/motion";
 import { COLORS } from "../game/theme";
 import { actionById } from "../modules/config";

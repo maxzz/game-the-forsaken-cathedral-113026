@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
 import { Circle, Container, Graphics } from "pixi.js";
-import { audio } from "../game/audio";
+import { audio } from "../game/8-assets-audio";
 import { COLORS } from "../game/theme";
 
 export type Glyph = 'up' | 'down' | 'remove' | 'add' | 'sound' | 'muted' | 'scroll';
