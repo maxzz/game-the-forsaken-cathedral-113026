@@ -8,14 +8,6 @@
         "vite": "^8.4.0",
         "vitest": "^5.1.2"
     },
-    "scripts": {
-        "dev": "vite",
-        "preview": "vite preview",
-        "build": "tsc --noEmit && vite build",
-        "typecheck": "tsc --noEmit",
-        "test": "vitest run",
-        "to-npm": "pnpm build && gh-pages -d dist"
-    },
     "dependencies": {
         "@fontsource/cinzel": "^5.3.0",
         "@fontsource/outfit": "^5.3.0",
@@ -24,5 +16,13 @@
         "pixi-filters": "^6.1.5",
         "pixi.js": "^8.23.0",
         "three": "^0.187.0"
+    },
+    "scripts": {
+        "dev": "vite",
+        "preview": "vite preview",
+        "build": "tsc --noEmit && vite build",
+        "tsc": "tsc --noEmit",
+        "test": "vitest run",
+        "to-npm": "pnpm build && gh-pages -d dist"
     }
 }

@@ -1,7 +1,7 @@
 export interface Rng {
-  next(): number
+    next(): number;
 }
 
 export const defaultRng: Rng = {
-  next: () => Math.random(),
-}
+    next: () => Math.random(),
+};
